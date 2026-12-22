@@ -3,62 +3,23 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Dashboard Ôn Thi Logistics — Visual Infographic (XNK • CCU • Thu Mua)</title>
+<title>Dashboard Ôn Thi Logistics (XNK • CCU • Thu Mua)</title>
 <style>
   :root {
-    --navy: #0f2942;
-    --blue: #1d4ed8;
-    --teal: #0f766e;
-    --amber: #b45309;
-    --red: #b91c1c;
-    --green: #15803d;
-    --purple: #6d28d9;
-    --bg: #f1f5f9;
-    --card: #ffffff;
-    --text: #0f172a;
-    --muted: #64748b;
-    --border: #e2e8f0;
+    --navy: #0f2942; --blue: #1d4ed8; --teal: #0f766e; --amber: #b45309;
+    --red: #b91c1c; --green: #15803d; --purple: #6d28d9;
+    --bg: #f1f5f9; --card: #ffffff; --text: #0f172a; --muted: #64748b; --border: #e2e8f0;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body {
-    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-    background: var(--bg);
-    color: var(--text);
-    line-height: 1.5;
-  }
-  header {
-    background: linear-gradient(135deg, #0f2942 0%, #1e3a8a 100%);
-    color: #fff;
-    padding: 18px 24px;
-    box-shadow: 0 4px 14px rgba(15,41,66,0.18);
-  }
-  .header-inner {
-    max-width: 1240px;
-    margin: 0 auto;
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: center;
-    gap: 14px;
-  }
+  body { font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); line-height: 1.55; }
+  header { background: linear-gradient(135deg, #0f2942 0%, #1e3a8a 100%); color: #fff; padding: 18px 24px; box-shadow: 0 4px 14px rgba(15,41,66,0.18); }
+  .header-inner { max-width: 1240px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px; }
   header h1 { font-size: 1.4rem; }
   header p { font-size: 0.88rem; color: #cbd5e1; margin-top: 2px; }
-  .timer-box {
-    background: rgba(255,255,255,0.12);
-    border: 1px solid rgba(255,255,255,0.22);
-    border-radius: 12px;
-    padding: 8px 14px;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-  }
+  .timer-box { background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.22); border-radius: 12px; padding: 8px 14px; display: flex; align-items: center; gap: 10px; }
   .timer-display { font-size: 1.3rem; font-weight: 700; font-variant-numeric: tabular-nums; min-width: 68px; }
   .timer-phase { font-size: 0.76rem; color: #fde68a; font-weight: 600; }
-  .btn {
-    border: none; border-radius: 8px; padding: 7px 12px;
-    font-size: 0.84rem; font-weight: 600; cursor: pointer;
-    transition: all 0.15s ease;
-  }
+  .btn { border: none; border-radius: 8px; padding: 7px 12px; font-size: 0.84rem; font-weight: 600; cursor: pointer; transition: all 0.15s ease; }
   .btn-primary { background: #3b82f6; color: #fff; }
   .btn-primary:hover { background: #2563eb; }
   .btn-ghost { background: rgba(255,255,255,0.18); color: #fff; }
@@ -71,10 +32,7 @@
 
   /* Subject Tabs */
   .tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 18px; }
-  .tab-btn {
-    background: #fff; border: 2px solid var(--border); border-radius: 14px;
-    padding: 13px 16px; text-align: left; cursor: pointer; transition: all 0.18s ease;
-  }
+  .tab-btn { background: #fff; border: 2px solid var(--border); border-radius: 14px; padding: 13px 16px; text-align: left; cursor: pointer; transition: all 0.18s ease; }
   .tab-btn:hover { border-color: #93c5fd; transform: translateY(-1px); }
   .tab-btn.active { border-color: var(--blue); background: #eff6ff; box-shadow: 0 4px 12px rgba(29,78,216,0.12); }
   .tab-code { font-size: 0.74rem; font-weight: 700; color: var(--blue); text-transform: uppercase; }
@@ -83,125 +41,76 @@
   .prog-wrap { background: #e2e8f0; height: 8px; border-radius: 999px; overflow: hidden; margin-top: 5px; }
   .prog-fill { background: linear-gradient(90deg, #1d4ed8, #0f766e); height: 100%; transition: width 0.3s ease; }
 
-  /* Sub-navigation */
-  .subnav { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
-  .sub-btn {
-    background: #fff; border: 1.5px solid var(--border); border-radius: 999px;
-    padding: 8px 16px; font-size: 0.9rem; font-weight: 600; color: var(--muted); cursor: pointer;
-  }
+  /* Main Sub-navigation */
+  .subnav { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+  .sub-btn { background: #fff; border: 1.5px solid var(--border); border-radius: 999px; padding: 8px 16px; font-size: 0.9rem; font-weight: 600; color: var(--muted); cursor: pointer; }
   .sub-btn.active { background: var(--navy); color: #fff; border-color: var(--navy); }
 
-  /* Visual Infographic Grid */
-  .visual-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 18px;
+  /* Mode Switcher (2 small tabs) */
+  .mode-bar {
+    display: inline-flex; background: #e2e8f0; padding: 4px; border-radius: 10px;
+    margin-bottom: 16px; gap: 4px;
   }
-  .img-card {
-    background: #fff;
-    border-radius: 16px;
-    border: 1px solid var(--border);
-    overflow: hidden;
-    box-shadow: 0 3px 10px rgba(15,23,42,0.05);
-    transition: transform 0.18s ease, box-shadow 0.18s ease;
-    cursor: zoom-in;
+  .mode-btn {
+    border: none; background: transparent; padding: 7px 16px; border-radius: 8px;
+    font-size: 0.86rem; font-weight: 700; color: var(--muted); cursor: pointer; transition: all 0.15s;
   }
-  .img-card:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 10px 24px rgba(15,41,66,0.12);
-    border-color: #93c5fd;
-  }
-  .img-card-top {
-    padding: 12px 16px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    background: #f8fafc;
-    border-bottom: 1px solid var(--border);
-  }
-  .img-card-title { font-size: 0.96rem; font-weight: 700; color: var(--navy); }
-  .img-wrap {
-    padding: 10px;
-    background: #fff;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-  }
-  .img-wrap img {
-    width: 100%;
-    height: auto;
-    border-radius: 8px;
-    display: block;
-  }
-  .img-card-foot {
-    padding: 8px 16px 12px;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-    align-items: center;
-    justify-content: space-between;
-  }
-  .pill {
-    display: inline-block; padding: 3px 9px; border-radius: 999px;
-    font-size: 0.75rem; font-weight: 600; background: #eff6ff; color: var(--blue);
-  }
-  .zoom-hint { font-size: 0.76rem; color: var(--muted); font-weight: 600; }
+  .mode-btn.active { background: #fff; color: var(--navy); box-shadow: 0 2px 6px rgba(15,23,42,0.1); }
 
-  /* Lightbox Modal */
-  .lightbox {
-    display: none;
-    position: fixed; inset: 0; z-index: 9999;
-    background: rgba(15, 23, 42, 0.88);
-    backdrop-filter: blur(4px);
-    justify-content: center; align-items: center;
-    padding: 20px;
-    cursor: zoom-out;
-  }
-  .lightbox.open { display: flex; }
-  .lightbox-content {
-    max-width: 95vw; max-height: 92vh;
-    background: #fff; border-radius: 14px; padding: 12px;
-    box-shadow: 0 20px 50px rgba(0,0,0,0.4);
-    text-align: center;
-  }
-  .lightbox-content img {
-    max-width: 90vw; max-height: 82vh; width: auto; height: auto; border-radius: 8px;
-  }
-  .lightbox-cap { margin-top: 8px; font-weight: 700; color: var(--navy); font-size: 0.98rem; }
-
-  /* Cards, Calc, Flashcards */
-  .card {
-    background: var(--card); border-radius: 14px; border: 1px solid var(--border);
-    padding: 18px 20px; box-shadow: 0 2px 8px rgba(15,23,42,0.04);
-  }
-  .card-header {
-    display: flex; justify-content: space-between; align-items: center;
-    margin-bottom: 12px; padding-bottom: 10px; border-bottom: 1px solid var(--border);
-  }
-  .badge { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 0.75rem; font-weight: 700; }
+  /* Grids & Cards */
+  .visual-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 16px; }
+  .card { background: var(--card); border-radius: 14px; border: 1px solid var(--border); padding: 18px 20px; box-shadow: 0 2px 8px rgba(15,23,42,0.04); display: flex; flex-direction: column; justify-content: space-between; }
+  .card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; padding-bottom: 10px; border-bottom: 1px solid var(--border); gap: 8px; }
+  .badge { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 0.75rem; font-weight: 700; white-space: nowrap; }
   .b-blue { background: #dbeafe; color: var(--blue); }
   .b-teal { background: #ccfbf1; color: var(--teal); }
   .b-purple { background: #ede9fe; color: var(--purple); }
   .b-amber { background: #fef3c7; color: var(--amber); }
 
+  ul.clean { list-style: none; margin-bottom: 14px; }
+  ul.clean li { position: relative; padding-left: 18px; margin-bottom: 8px; font-size: 0.92rem; }
+  ul.clean li::before { content: "•"; position: absolute; left: 4px; color: var(--blue); font-weight: 900; }
+
+  .inline-img-box {
+    border: 1.5px solid var(--border); border-radius: 10px; overflow: hidden;
+    cursor: zoom-in; background: #f8fafc; transition: border-color 0.15s;
+  }
+  .inline-img-box:hover { border-color: var(--blue); }
+  .inline-img-box img { width: 100%; height: auto; display: block; }
+  .inline-img-cap { padding: 6px 10px; font-size: 0.78rem; color: var(--muted); font-weight: 600; display: flex; justify-content: space-between; }
+
+  .img-card { background: #fff; border-radius: 16px; border: 1px solid var(--border); overflow: hidden; box-shadow: 0 3px 10px rgba(15,23,42,0.05); transition: transform 0.18s, box-shadow 0.18s; cursor: zoom-in; }
+  .img-card:hover { transform: translateY(-3px); box-shadow: 0 10px 24px rgba(15,41,66,0.12); border-color: #93c5fd; }
+  .img-card-top { padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; background: #f8fafc; border-bottom: 1px solid var(--border); }
+  .img-card-title { font-size: 0.96rem; font-weight: 700; color: var(--navy); }
+  .img-wrap { padding: 10px; background: #fff; }
+  .img-wrap img { width: 100%; height: auto; border-radius: 8px; display: block; }
+  .img-card-foot { padding: 8px 16px 12px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; justify-content: space-between; }
+  .pill { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 0.75rem; font-weight: 600; background: #eff6ff; color: var(--blue); }
+  .zoom-hint { font-size: 0.76rem; color: var(--muted); font-weight: 600; }
+
+  /* Lightbox */
+  .lightbox { display: none; position: fixed; inset: 0; z-index: 9999; background: rgba(15,23,42,0.88); backdrop-filter: blur(4px); justify-content: center; align-items: center; padding: 20px; cursor: zoom-out; }
+  .lightbox.open { display: flex; }
+  .lightbox-content { max-width: 95vw; max-height: 92vh; background: #fff; border-radius: 14px; padding: 12px; box-shadow: 0 20px 50px rgba(0,0,0,0.4); text-align: center; }
+  .lightbox-content img { max-width: 90vw; max-height: 82vh; width: auto; height: auto; border-radius: 8px; }
+  .lightbox-cap { margin-top: 8px; font-weight: 700; color: var(--navy); font-size: 0.98rem; }
+
+  /* Calc, Flashcards, Templates */
   .calc-layout { display: grid; grid-template-columns: 1fr 1.15fr; gap: 18px; align-items: start; }
   .field { margin-bottom: 10px; }
   .field label { display: block; font-size: 0.85rem; font-weight: 600; color: var(--navy); margin-bottom: 3px; }
   .field input { width: 100%; padding: 8px 11px; border-radius: 8px; border: 1.5px solid #cbd5e1; font-size: 0.94rem; }
-  .field input:focus { outline: none; border-color: var(--blue); }
   .result-box { background: #f8fafc; border: 1.5px solid #cbd5e1; border-radius: 12px; padding: 14px; font-size: 0.93rem; }
   .step-line { padding: 7px 10px; border-left: 3px solid var(--blue); background: #fff; margin-bottom: 8px; border-radius: 0 8px 8px 0; }
   .step-line.final { border-left-color: var(--green); background: #f0fdf4; font-weight: 700; color: #14532d; }
 
   .fc-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 14px; }
-  .fc { perspective: 1000px; height: 190px; cursor: pointer; }
+  .fc { perspective: 1000px; height: 195px; cursor: pointer; }
   .fc-inner { position: relative; width: 100%; height: 100%; transition: transform 0.45s; transform-style: preserve-3d; }
   .fc.flipped .fc-inner { transform: rotateY(180deg); }
-  .fc-front, .fc-back {
-    position: absolute; inset: 0; backface-visibility: hidden;
-    border-radius: 14px; padding: 15px; display: flex; flex-direction: column; justify-content: space-between;
-    border: 1.5px solid var(--border); box-shadow: 0 2px 8px rgba(15,23,42,0.05);
-  }
+  .fc-front, .fc-back { position: absolute; inset: 0; backface-visibility: hidden; border-radius: 14px; padding: 15px; display: flex; flex-direction: column; justify-content: space-between; border: 1.5px solid var(--border); box-shadow: 0 2px 8px rgba(15,23,42,0.05); }
   .fc-front { background: #fff; }
   .fc-back { background: #eff6ff; border-color: #93c5fd; transform: rotateY(180deg); }
   .fc-term { font-size: 1.02rem; font-weight: 700; color: var(--navy); }
@@ -209,15 +118,10 @@
   .fc-foot { display: flex; justify-content: space-between; align-items: center; font-size: 0.77rem; color: var(--muted); }
   .fc.mastered .fc-front { border-color: #86efac; background: #f0fdf4; }
 
-  .template-box {
-    background: #f8fafc; border-left: 4px solid var(--teal);
-    padding: 11px 14px; border-radius: 0 10px 10px 0; margin-bottom: 9px; font-size: 0.91rem;
-  }
-  .template-box strong { color: var(--navy); display: block; margin-bottom: 3px; }
+  .template-box { background: #f8fafc; border-left: 4px solid var(--teal); padding: 12px 14px; border-radius: 0 10px 10px 0; margin-bottom: 10px; font-size: 0.92rem; }
+  .template-box strong { color: var(--navy); display: block; margin-bottom: 4px; }
 
-  @media (max-width: 860px) {
-    .tabs, .visual-grid, .calc-layout { grid-template-columns: 1fr; }
-  }
+  @media (max-width: 860px) { .tabs, .visual-grid, .calc-layout { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
@@ -225,8 +129,8 @@
 <header>
   <div class="header-inner">
     <div>
-      <h1>Visual Dashboard Ôn Thi Logistics — Fall 2026</h1>
-      <p>Học nhanh bằng 18 Infographic 300 DPI • Máy tính từng bước • Flashcards • Bấm giờ 90 phút</p>
+      <h1>Dashboard Ôn Thi Cuối Kỳ Logistics — Fall 2026</h1>
+      <p>3 Môn (90 phút • Không tài liệu): Quản trị XNK • Quản trị CCU • Quản trị Thu mua</p>
     </div>
     <div class="timer-box">
       <div>
@@ -242,19 +146,19 @@
 <div class="container">
   <div class="tabs">
     <button class="tab-btn active" id="tab-xnk" onclick="selectSubject('xnk')">
-      <div class="tab-code">LOG204V1 • 6 Infographic</div>
+      <div class="tab-code">LOG204V1 • 3 TC</div>
       <div class="tab-title">1. Quản trị Xuất Nhập Khẩu</div>
       <div class="tab-progress" id="prog-text-xnk">Đã thuộc: 0%</div>
       <div class="prog-wrap"><div class="prog-fill" id="prog-bar-xnk" style="width:0%"></div></div>
     </button>
     <button class="tab-btn" id="tab-ccu" onclick="selectSubject('ccu')">
-      <div class="tab-code">LOG312V1 • 6 Infographic</div>
+      <div class="tab-code">LOG312V1 • 3 TC</div>
       <div class="tab-title">2. Quản trị Chuỗi Cung Ứng</div>
       <div class="tab-progress" id="prog-text-ccu">Đã thuộc: 0%</div>
       <div class="prog-wrap"><div class="prog-fill" id="prog-bar-ccu" style="width:0%"></div></div>
     </button>
     <button class="tab-btn" id="tab-thumua" onclick="selectSubject('thumua')">
-      <div class="tab-code">INB310V1 • 6 Infographic</div>
+      <div class="tab-code">INB310V1 • 3 TC</div>
       <div class="tab-title">3. Quản trị Thu Mua Quốc Tế</div>
       <div class="tab-progress" id="prog-text-thumua">Đã thuộc: 0%</div>
       <div class="prog-wrap"><div class="prog-fill" id="prog-bar-thumua" style="width:0%"></div></div>
@@ -262,7 +166,7 @@
   </div>
 
   <div class="subnav">
-    <button class="sub-btn active" id="sub-visual" onclick="selectView('visual')">Sơ đồ Infographic (6 hình)</button>
+    <button class="sub-btn active" id="sub-map" onclick="selectView('map')">Bản đồ đề thi & Infographic</button>
     <button class="sub-btn" id="sub-calc" onclick="selectView('calc')">Máy tính công thức từng bước</button>
     <button class="sub-btn" id="sub-fc" onclick="selectView('fc')">Flashcards Thuật ngữ</button>
     <button class="sub-btn" id="sub-tmpl" onclick="selectView('tmpl')">Khung mẫu câu ăn điểm</button>
@@ -271,7 +175,6 @@
   <div id="contentArea"></div>
 </div>
 
-<!-- Lightbox -->
 <div class="lightbox" id="lightbox" onclick="closeLightbox()">
   <div class="lightbox-content" onclick="event.stopPropagation()">
     <img id="lbImg" src="" alt="" />
@@ -285,6 +188,37 @@ const DATA = {
   xnk: {
     name: "Quản trị Xuất Nhập Khẩu (LOG204V1)",
     formulaImg: "images/fig4_cong_thuc_cif.png",
+    questions: [
+      {
+        title: "Câu 1: Lựa chọn đơn hàng xuất khẩu", badge: "3,0đ • 25'", cls: "b-blue", img: "images/fig1_cau1_don_hang_xk.png",
+        points: [
+          "Tính Tổng thu ròng (USD & VND) và Thu ròng/tấn; tách kỹ phí theo TẤN vs phí theo LÔ.",
+          "So sánh lượng bán với tồn kho sẵn có & thời hạn bảo quản kho (VD: 40 ngày).",
+          "Kiểm tra chỉ tiêu chất lượng (VD: độ ẩm 5,4% vs ≤5,0%) → chi phí & số ngày xử lý.",
+          "So sánh tiến độ: Ngày hiện tại + ngày xử lý vs Lịch tàu & Hạn lên tàu.",
+          "Phân tích đánh đổi & đề xuất 2 điều kiện đàm phán (tăng cọc, giữ B/L gốc, gia hạn giao)."
+        ]
+      },
+      {
+        title: "Câu 2: So sánh báo giá nhập khẩu", badge: "3,0đ • 25'", cls: "b-teal", img: "images/fig2_cau2_bao_gia_nk.png",
+        points: [
+          "Đưa báo giá FOB & CIF về cùng mặt bằng Tổng chi phí trước thuế (= CIF + Local charges).",
+          "Lập & giải phương trình phí bảo hiểm I trên 110% CIF: I = r × 1,10 × (FOB + F + I).",
+          "Xác minh 3 nội dung: phạm vi Local charges, điều kiện bảo hiểm (ICC(C)/ICC(A)), lịch tàu/cut-off.",
+          "Tính tiến độ: ETA + số ngày thông quan/lắp đặt vs Hạn chạy thử & ngày sản xuất.",
+          "Tính tình huống trễ tàu (+3 ngày) và nêu 3–4 phương án dự phòng."
+        ]
+      },
+      {
+        title: "Câu 3: Rà soát & sửa hợp đồng XNK", badge: "4,0đ • 35'", cls: "b-purple", img: "images/fig3_cau3_hop_dong_xnk.png",
+        points: [
+          "Soi 7 lỗ hổng: Số lượng (±15%), Chất lượng (chủ quan), Giao hàng (mơ hồ), Thanh toán (phê duyệt đơn phương), Bảo hiểm ('as usual'), Phạt (1,5%/ngày không trần), Tranh chấp ('to be agreed later').",
+          "Ý 3.1: Chọn ít nhất 4 lỗi, tính rõ con số hậu quả (VD: vượt 450 thùng, phạt 1.440 USD/ngày).",
+          "Ý 3.2: Viết lại tối thiểu 4 điều khoản chặt chẽ, rõ số liệu, mốc thời gian & giới hạn trần.",
+          "Lưu ý: ETA chỉ là dự kiến, không thay đổi điểm chuyển rủi ro của điều kiện CIF."
+        ]
+      }
+    ],
     visuals: [
       { title: "Câu 1 (3,0đ): 5 Trụ cột chọn đơn hàng XK", img: "images/fig1_cau1_don_hang_xk.png", badge: "25 phút", cls: "b-blue", tags: ["Thu ròng USD/VND", "Tồn kho", "Đàm phán"] },
       { title: "Câu 2 (3,0đ): Quy đổi FOB → CIF & Trễ tàu", img: "images/fig2_cau2_bao_gia_nk.png", badge: "25 phút", cls: "b-teal", tags: ["FOB → CIF", "Local charges", "Dự phòng trễ"] },
@@ -294,25 +228,55 @@ const DATA = {
       { title: "Chiến thuật phân bổ 90 phút phòng thi", img: "images/fig6_chien_thuat_90p.png", badge: "90 phút", cls: "b-teal", tags: ["25-25-35-5", "3 Quy tắc vàng"] }
     ],
     flashcards: [
-      { id: "x1", tag: "Incoterms 2020", q: "FOB vs CIF giống và khác nhau điểm nào?", a: "GIỐNG: Rủi ro chuyển khi hàng LÊN TÀU ở cảng đi. KHÁC: CIF người bán trả thêm cước (F) và bảo hiểm tối thiểu ICC(C) 110%." },
-      { id: "x2", tag: "Công thức", q: "Công thức giải phí bảo hiểm I trên 110% CIF?", a: "I = [1,10 × r × (FOB + F)] / (1 − 1,10 × r). Nhớ viết bước lập phương trình I = r × 1,10 × (FOB + F + I)!" },
-      { id: "x3", tag: "Thanh toán", q: "Rủi ro của L/C trả ngay vs T/T trả sau scan B/L?", a: "L/C: phí cao & sai biệt chứng từ. T/T sau scan B/L: mất quyền kiểm soát hàng nếu khách không trả tiền." },
-      { id: "x4", tag: "Chứng từ", q: "Vai trò của B/L gốc (Original B/L)?", a: "Chứng từ sở hữu hàng hóa. Giữ B/L gốc đến khi nhận đủ tiền giúp bảo vệ người bán." },
-      { id: "x5", tag: "Bảo hiểm", q: "ICC(C) khác gì ICC(A)?", a: "ICC(C) là mức tối thiểu theo CIF; ICC(A) là phạm vi rộng nhất (mọi rủi ro) — nên dùng cho máy móc giá trị cao." },
-      { id: "x6", tag: "Pháp lý", q: "Điều khoản Tranh chấp cần đủ mấy yếu tố?", a: "5 yếu tố: Thương lượng (30 ngày), Trọng tài (VIAC), Quy tắc, Địa điểm/Ngôn ngữ, Luật áp dụng (VN / CISG)." }
+      { id: "x1", tag: "Incoterms 2020", q: "FOB vs CIF giống và khác nhau điểm nào quan trọng nhất?", a: "GIỐNG: Điểm chuyển rủi ro đều khi hàng LÊN TÀU ở cảng đi. KHÁC: CIF người bán trả thêm cước biển (F) và mua bảo hiểm tối thiểu ICC(C) trên 110% trị giá." },
+      { id: "x2", tag: "Công thức", q: "Công thức giải nhanh phí bảo hiểm I trên 110% CIF?", a: "I = [1,10 × r × (FOB + F)] / (1 − 1,10 × r). Khi thi nhớ viết bước lập phương trình I = r × 1,10 × (FOB + F + I) trước!" },
+      { id: "x3", tag: "Thanh toán", q: "Rủi ro lớn nhất của L/C trả ngay vs T/T trả sau scan B/L?", a: "L/C trả ngay: phí cao & rủi ro sai biệt chứng từ (discrepancy). T/T trả sau scan B/L: mất quyền kiểm soát hàng nếu khách không trả tiền." },
+      { id: "x4", tag: "Chứng từ", q: "Vì sao B/L gốc (Original B/L) giúp bảo vệ người bán?", a: "B/L gốc là chứng từ sở hữu hàng hóa. Giữ B/L gốc cho đến khi nhận đủ tiền giúp người bán kiểm soát việc giao hàng tại cảng đến." },
+      { id: "x5", tag: "Bảo hiểm", q: "Điều kiện bảo hiểm ICC(C) khác gì ICC(A)?", a: "ICC(C) là mức tối thiểu bắt buộc theo CIF (phạm vi hẹp). ICC(A) là phạm vi rộng nhất (mọi rủi ro) — nên cân nhắc cho máy móc giá trị cao." },
+      { id: "x6", tag: "Pháp lý", q: "Điều khoản Tranh chấp chuẩn cần đủ mấy yếu tố?", a: "5 yếu tố: Thời gian thương lượng (30 ngày), Cơ quan trọng tài (VIAC), Quy tắc tố tụng, Địa điểm & Ngôn ngữ, Luật áp dụng (Luật VN / CISG)." }
     ],
     templates: [
-      { t: "Số lượng", v: "“[3.000] thùng × 10 kg; không dung sai trừ khi có phụ lục văn bản hai bên ký.”" },
-      { t: "Chất lượng", v: "“Đạt mẫu & chỉ tiêu kỹ thuật ký trước HĐ; HSD còn ít nhất [12] tháng khi đến [Busan]; kiểm nghiệm theo phương pháp thống nhất.”" },
-      { t: "Giao hàng", v: "“CIF [Busan] – Incoterms 2020; lên tàu chậm nhất [07/03]; ETA [14–17/03]. ETA chỉ dự kiến, không đổi điểm chuyển rủi ro CIF.”" },
-      { t: "Thanh toán", v: "“T/T [30%] trong 5 ngày từ ký; [70%] trong 7 ngày sau nhận hàng, không phụ thuộc phê duyệt đơn phương; khiếu nại xử lý riêng.”" },
-      { t: "Bảo hiểm", v: "“Tối thiểu ICC(C), 110% trị giá HĐ bằng USD ([105.600 USD]); cấp chứng từ bảo hiểm cho bên mua.”" },
-      { t: "Phạt & Tranh chấp", v: "“Phạt 0,1%/ngày trên phần vi phạm do lỗi bán, trần tối đa 5%–8%. Tranh chấp: thương lượng 30 ngày → VIAC, TP.HCM, tiếng Anh, Luật VN (CISG).”" }
+      { t: "Số lượng (Quantity)", v: "“[3.000] thùng × 10 kg; không áp dụng dung sai trừ khi có phụ lục bằng văn bản được hai bên ký xác nhận.”" },
+      { t: "Chất lượng (Quality)", v: "“Hàng hóa đạt đúng mẫu và bảng chỉ tiêu kỹ thuật đã ký trước hợp đồng; hạn sử dụng còn ít nhất [12] tháng khi đến [Busan]; kiểm nghiệm theo phương pháp thống nhất.”" },
+      { t: "Giao hàng (Shipment)", v: "“CIF [Busan] – Incoterms 2020; lên tàu chậm nhất [07/03/2027]; ETA dự kiến [14–17/03]. Thông báo ngay khi có nguy cơ trễ. ETA chỉ dự kiến, không đổi điểm chuyển rủi ro CIF.”" },
+      { t: "Thanh toán (Payment)", v: "“T/T [30%] trong 5 ngày từ ký; [70%] trong 7 ngày sau nhận hàng, không phụ thuộc phê duyệt chất lượng đơn phương; khiếu nại chất lượng xử lý riêng theo hợp đồng.”" },
+      { t: "Bảo hiểm (Insurance)", v: "“Tối thiểu ICC(C) hoặc tương đương, số tiền bảo hiểm 110% trị giá hợp đồng bằng USD ([105.600 USD]); cung cấp chứng từ bảo hiểm cho bên mua.”" },
+      { t: "Phạt vi phạm (Penalty)", v: "“0,1%/ngày tính trên giá trị phần nghĩa vụ giao hàng bị vi phạm do lỗi bên bán, mức phạt tối đa không vượt quá 5% (hoặc 8% theo luật) phần nghĩa vụ bị vi phạm đó.”" },
+      { t: "Tranh chấp (Disputes)", v: "“Thương lượng trong 30 ngày; nếu không thành giải quyết tại VIAC theo Quy tắc VIAC, địa điểm TP.HCM, ngôn ngữ tiếng Anh, áp dụng pháp luật Việt Nam (xem xét CISG).”" }
     ]
   },
   ccu: {
     name: "Quản trị Chuỗi Cung Ứng Quốc Tế (LOG312V1)",
     formulaImg: "images/fig4_ccu_congthuc.png",
+    questions: [
+      {
+        title: "Câu 1: Lựa chọn NCC & Chi phí thực", badge: "3,0đ • 25'", cls: "b-blue", img: "images/fig1_ccu_cau1.png",
+        points: [
+          "Nhu cầu mua thêm = (Tổng đơn − Phần giao đợt sau) − Tồn kho đạt chuẩn.",
+          "Lọc NCC theo thời hạn giao (Ngày quyết định + Lead time vs Hạn đưa vào chuyền).",
+          "Phối hợp nguồn: tính Hàng đạt chuẩn kỳ vọng = Q × (1 − tỷ lệ lỗi) và Tổng chi phí ≤ Ngân sách.",
+          "Nêu 2 điều kiện PO chống đứt chuyền: cam kết ngày giao tại kho + kiểm tra trước giao & đổi/bù kịp."
+        ]
+      },
+      {
+        title: "Câu 2: Tồn kho & Vận tải khẩn cấp", badge: "3,0đ • 25'", cls: "b-teal", img: "images/fig2_ccu_cau2.png",
+        points: [
+          "Tách sai lệch ERP: Tồn khả dụng = Tồn ERP − Hàng cách ly kiểm định.",
+          "Lập bảng tồn kho khả dụng theo từng mốc ngày; chứng minh hàng biển về trễ (cập cảng + ngày thông quan).",
+          "Tách lô Air + Sea: chuyển đúng phần thiếu sang Air (≤ trần cho phép), tính ΔCước so với toàn Sea.",
+          "Kiểm soát tồn kho: tách trạng thái cách ly trên ERP, đối chiếu WMS/kiểm kê, theo dõi ETA."
+        ]
+      },
+      {
+        title: "Câu 3: Đứt gãy CCU đa quốc gia", badge: "4,0đ • 35'", cls: "b-purple", img: "images/fig3_ccu_cau3.png",
+        points: [
+          "Tính thiếu hụt từng tuần (không được giao sớm); luôn ưu tiên giao đủ khách có MỨC PHẠT CAO HƠN.",
+          "Mua dự phòng: tính ΔChi phí = Q × (Giá dự phòng − Giá chuẩn) và Lợi ích ròng = Phạt tránh − ΔChi phí.",
+          "Kiểm tra hạn mức ngân sách tăng thêm & dòng tiền đặt cọc 100%.",
+          "Kế hoạch 72 giờ đầu (0-24h, 24-48h, 48-72h) + 3 chỉ số cảnh báo sớm + lý do loại trừ chip Z chưa phê duyệt."
+        ]
+      }
+    ],
     visuals: [
       { title: "Câu 1 (3,0đ): 4 Bước chọn NCC & Chi phí thực", img: "images/fig1_ccu_cau1.png", badge: "25 phút", cls: "b-blue", tags: ["Nhu cầu", "Lead time", "Tỷ lệ lỗi"] },
       { title: "Câu 2 (3,0đ): Tồn kho ERP vs Thực tế & Air + Sea", img: "images/fig2_ccu_cau2.png", badge: "25 phút", cls: "b-teal", tags: ["Cách ly ERP", "Tách lô Air/Sea"] },
@@ -322,22 +286,51 @@ const DATA = {
       { title: "Chiến thuật phân bổ 90 phút phòng thi", img: "images/fig6_ccu_90p.png", badge: "90 phút", cls: "b-teal", tags: ["25-25-35-5", "3 Quy tắc vàng"] }
     ],
     flashcards: [
-      { id: "c1", tag: "Tồn kho", q: "Tồn kho ERP khác gì Tồn kho khả dụng?", a: "ERP gồm cả hàng cách ly kiểm định. Tồn khả dụng chỉ tính hàng đạt chuẩn được phép xuất kho." },
-      { id: "c2", tag: "Công thức", q: "Lợi ích ròng khi mua nguồn dự phòng?", a: "Lợi ích ròng = Tiền phạt tránh được − ΔChi phí (với ΔChi phí = Q × (Giá dự phòng − Giá chuẩn))." },
-      { id: "c3", tag: "Đặt hàng", q: "MOQ và Capacity là gì?", a: "MOQ: lượng đặt tối thiểu bắt buộc. Capacity: trần tối đa NCC giao được." },
-      { id: "c4", tag: "Cảnh báo sớm", q: "3 chỉ số cảnh báo sớm (EWI)?", a: "(1) Số ngày tồn kho khả dụng; (2) Tỷ lệ giao đúng hạn NCC; (3) Thiếu hụt dự báo theo tuần." },
-      { id: "c5", tag: "Kỹ thuật", q: "Vì sao không tự ý dùng chip Z thay thế?", a: "Chưa được Phòng Kỹ thuật phê duyệt → rủi ro không tương thích, lỗi hàng loạt & vi phạm HĐ khách hàng." },
-      { id: "c6", tag: "Ứng phó", q: "3 mốc Kế hoạch 72 giờ đầu?", a: "0-24h: Xác minh tồn, duyệt tiền, giữ suất. 24-48h: Đặt PO, ưu tiên SX khách phạt cao. 48-72h: Báo khách, theo dõi giao." }
+      { id: "c1", tag: "Tồn kho", q: "Tồn kho ERP khác gì Tồn kho khả dụng?", a: "ERP ghi nhận tổng số trên hệ thống (gồm cả hàng đang cách ly kiểm định). Tồn khả dụng chỉ tính hàng đạt chuẩn được phép xuất kho." },
+      { id: "c2", tag: "Công thức", q: "Công thức tính Lợi ích ròng khi mua nguồn dự phòng?", a: "Lợi ích ròng = Tiền phạt tránh được − ΔChi phí. Trong đó ΔChi phí = Q × (Giá dự phòng − Giá chuẩn)." },
+      { id: "c3", tag: "Đặt hàng", q: "MOQ và Capacity (Năng lực tối đa) là gì?", a: "MOQ là số lượng đặt tối thiểu bắt buộc; Capacity là trần tối đa NCC giao được. Lượng đặt phải nằm trong [MOQ, Capacity]." },
+      { id: "c4", tag: "Cảnh báo sớm", q: "Nêu 3 chỉ số cảnh báo sớm (EWI) trong chuỗi cung ứng?", a: "(1) Số ngày tồn kho khả dụng; (2) Tỷ lệ giao hàng đúng hạn của NCC; (3) Mức thiếu hụt dự báo theo từng tuần." },
+      { id: "c5", tag: "Kỹ thuật", q: "Vì sao không được tự ý dùng linh kiện thay thế (chip Z)?", a: "Chưa được Phòng Kỹ thuật kiểm nghiệm & phê duyệt → nguy cơ không tương thích, lỗi chất lượng hàng loạt và vi phạm yêu cầu khách hàng." },
+      { id: "c6", tag: "Ứng phó", q: "3 mốc thời gian trong Kế hoạch ứng phó 72 giờ đầu?", a: "0-24h: Xác minh tồn, duyệt tiền, giữ suất dự phòng. 24-48h: Đặt PO, chốt vận tải, ưu tiên SX khách phạt cao. 48-72h: Báo khách, theo dõi giao." }
     ],
     templates: [
-      { t: "2 điều kiện PO chống đứt chuyền (Câu 1.3)", v: "“(1) Cam kết ngày giao tại kho, có chế tài & phương án giao khẩn khi trễ. (2) Quy định chuẩn chất lượng, kiểm tra trước giao & đổi/bù kịp thời.”" },
-      { t: "Kiểm soát tồn kho (Câu 2.3)", v: "“Tách trạng thái cách ly/khả dụng trên ERP (khóa cấp phát lô cách ly); đối chiếu ERP – WMS – kiểm kê; theo dõi ETA & cảnh báo thiếu hàng.”" },
-      { t: "Kế hoạch 72 giờ đầu (Câu 3.3)", v: "“0–24h: xác minh tồn, duyệt ngân sách, giữ suất dự phòng. 24–48h: đặt PO, chốt vận tải, ưu tiên SX khách phạt cao. 48–72h: báo khách, theo dõi giao & lập phương án tuần sau.”" }
+      { t: "2 điều kiện PO chống đứt chuyền (Câu 1.3)", v: "“(1) Cam kết ngày giao tại kho trước hạn, có chế tài chậm giao và phương án giao khẩn bằng chi phí NCC. (2) Quy định chuẩn chất lượng, kiểm tra trước giao và đổi/bù hàng lỗi kịp thời.”" },
+      { t: "Kiểm soát thông tin tồn kho (Câu 2.3)", v: "“Tách rõ trạng thái hàng cách ly và tồn khả dụng trên ERP (khóa cấp phát lô cách ly); đối chiếu định kỳ ERP – WMS – kiểm kê thực tế; theo dõi ETA và thiết lập cảnh báo thiếu hàng.”" },
+      { t: "Kế hoạch ứng phó 72 giờ đầu (Câu 3.3)", v: "“0–24h: xác minh tồn kho, xác nhận lịch giao, lập nhóm ứng phó, duyệt ngân sách & giữ suất dự phòng. 24–48h: đặt hàng, xác nhận vận tải & kiểm định, lập lịch SX ưu tiên khách phạt cao. 48–72h: cập nhật khách hàng, theo dõi giao hàng & chuẩn bị phương án tuần 3–4.”" }
     ]
   },
   thumua: {
     name: "Quản trị Thu Mua Quốc Tế (INB310V1)",
     formulaImg: "images/fig4_tm_congthuc.png",
+    questions: [
+      {
+        title: "Câu 1: Lựa chọn NCC có tỷ lệ lỗi", badge: "3,0đ • 25'", cls: "b-blue", img: "images/fig1_tm_cau1.png",
+        points: [
+          "Công thức vàng: Q = Làm tròn lên [ N / (1 − Tỷ lệ lỗi) ] (KHÔNG lấy N × (1 + lỗi)).",
+          "Tính Tổng chi phí về kho = Q × (Giá mua + Logistics/thuế/kiểm tra); đối chiếu ngân sách & năng lực.",
+          "So chênh lệch chi phí giữa 2 NCC với Thiệt hại dừng chuyền/ngày (VD: 2.380 < 2.500 USD/ngày).",
+          "Phân biệt lượng tốt kỳ vọng với bảo đảm giao đủ; nêu 3 điều khoản PO (Chất lượng, Tiến độ, Xử lý lỗi)."
+        ]
+      },
+      {
+        title: "Câu 2: Đánh giá báo giá theo TCO & KPI", badge: "3,0đ • 25'", cls: "b-teal", img: "images/fig2_tm_cau2.png",
+        points: [
+          "Chỉ ra 2 sai sót: (1) Chỉ so giá niêm yết, bỏ cước & phí kiểm định cố định; (2) Bỏ qua tỷ lệ lỗi.",
+          "Tính chi phí danh nghĩa (4.000 tấm) và chi phí TCO theo lượng đặt tối thiểu Q = ceil[N/(1−lỗi)].",
+          "Đề xuất quy trình nghiệm thu ngay trong ngày nhận (kiểm đếm, đối chiếu PO, cách ly lỗi, lập biên bản).",
+          "Viết chuẩn công thức 2 KPI: OTIF và Tỷ lệ lỗi."
+        ]
+      },
+      {
+        title: "Câu 3: Khủng hoảng NCC & Đàm phán", badge: "4,0đ • 35'", cls: "b-purple", img: "images/fig3_tm_cau3.png",
+        points: [
+          "Thiếu hụt thực tế = Nhu cầu − Khả dụng (loại trừ hàng cách ly ERP & chip Q chưa phê duyệt).",
+          "Mua khẩn kết hợp: mua hết công suất NCC rẻ hơn trước (S), phần còn lại mua NCC 2 (V) ≤ hạn mức tiền mặt.",
+          "So chi phí mua khẩn với tiền phạt (nhấn mạnh: chênh lệch không phải lợi nhuận ròng vì chưa xét đơn cũ).",
+          "Đàm phán 3 mũi nhọn với NCC trễ (lịch giao/giao từng phần, hoàn/cấn trừ cọc, hủy phần trễ & bồi hoàn) + 3 biện pháp 30 ngày ĐO LƯỜNG ĐƯỢC."
+        ]
+      }
+    ],
     visuals: [
       { title: "Câu 1 (3,0đ): Chọn NCC & Rủi ro dừng chuyền", img: "images/fig1_tm_cau1.png", badge: "25 phút", cls: "b-blue", tags: ["Q = ceil[N/(1−lỗi)]", "Dừng chuyền", "3 ĐK PO"] },
       { title: "Câu 2 (3,0đ): Bẫy giá niêm yết vs TCO & 2 KPI", img: "images/fig2_tm_cau2.png", badge: "25 phút", cls: "b-teal", tags: ["2 Sai sót", "Nghiệm thu", "OTIF"] },
@@ -347,23 +340,25 @@ const DATA = {
       { title: "Chiến thuật phân bổ 90 phút phòng thi", img: "images/fig6_tm_90p.png", badge: "90 phút", cls: "b-teal", tags: ["25-25-35-5", "3 Quy tắc vàng"] }
     ],
     flashcards: [
-      { id: "t1", tag: "Công thức vàng", q: "Công thức tính lượng đặt tối thiểu Q?", a: "Q = Làm tròn lên [ N / (1 − Tỷ lệ lỗi) ]. Tuyệt đối KHÔNG lấy N × (1 + lỗi)!" },
-      { id: "t2", tag: "KPI", q: "Công thức chỉ số OTIF?", a: "OTIF = (Số đơn giao đúng hạn & đủ lượng đạt chuẩn / Tổng số đơn) × 100%. Mục tiêu ≥ 95%." },
-      { id: "t3", tag: "Chi phí", q: "Vì sao không so sánh chỉ theo giá niêm yết?", a: "Bỏ quên cước vận chuyển, thuế, phí kiểm định cố định, chi phí hàng lỗi và thiệt hại dừng chuyền (phải so TCO)." },
-      { id: "t4", tag: "Đàm phán", q: "3 nội dung đàm phán với NCC trễ?", a: "(1) Xác nhận lịch mới bằng văn bản & giao từng phần; (2) Hoàn/cấn trừ cọc; (3) Hủy phần trễ & bồi hoàn chi phí." },
-      { id: "t5", tag: "Kiểm soát", q: "3 biện pháp 30 ngày ĐO LƯỜNG ĐƯỢC?", a: "(1) Phê duyệt ≥ 2 NCC dự phòng; (2) Theo dõi OTIF hàng tuần ≥ 95%; (3) Đối soát ERP hàng ngày, khóa 100% lô cách ly." },
-      { id: "t6", tag: "Bẫy đề", q: "(Tiền phạt − Chi phí mua khẩn) có phải lợi nhuận ròng?", a: "KHÔNG! Vì chưa xét nghĩa vụ thanh toán / xử lý tiền cọc của đơn hàng cũ." }
+      { id: "t1", tag: "Công thức vàng", q: "Công thức tính lượng đặt tối thiểu Q khi có tỷ lệ lỗi?", a: "Q = Làm tròn lên [ N / (1 − Tỷ lệ lỗi) ]. Tuyệt đối KHÔNG lấy N × (1 + lỗi) vì sẽ bị thiếu hàng đạt chuẩn!" },
+      { id: "t2", tag: "KPI", q: "Công thức chỉ số OTIF là gì?", a: "OTIF = (Số đơn giao đúng hạn và đủ lượng đạt chuẩn / Tổng số đơn) × 100%. Mục tiêu chuẩn thường đặt ≥ 95%." },
+      { id: "t3", tag: "Chi phí", q: "Vì sao không được chọn NCC chỉ dựa trên giá niêm yết?", a: "Vì bỏ qua cước vận chuyển, thuế, phí kiểm định cố định theo lô, chi phí do tỷ lệ lỗi và thiệt hại dừng chuyền nếu giao trễ (phải so TCO)." },
+      { id: "t4", tag: "Đàm phán", q: "3 nội dung bắt buộc khi đàm phán với NCC giao trễ?", a: "(1) Xác nhận lịch giao mới bằng văn bản & giao từng phần; (2) Hoàn hoặc cấn trừ tiền cọc; (3) Giảm/hủy lượng giao muộn & bồi hoàn chi phí phát sinh." },
+      { id: "t5", tag: "Kiểm soát", q: "3 biện pháp kiểm soát rủi ro 30 ngày ĐO LƯỜNG ĐƯỢC?", a: "(1) Phê duyệt ≥ 2 NCC dự phòng; (2) Theo dõi OTIF hàng tuần, mục tiêu ≥ 95%; (3) Đối soát ERP hàng ngày, khóa cấp phát 100% lô cách ly." },
+      { id: "t6", tag: "Lưu ý bẫy", q: "Chênh lệch (Tiền phạt − Chi phí mua khẩn) có phải lợi nhuận ròng không?", a: "KHÔNG! Vì chưa tính đến nghĩa vụ thanh toán/xử lý tiền cọc của đơn hàng cũ với NCC giao trễ." }
     ],
     templates: [
-      { t: "3 điều khoản PO (Câu 1.3)", v: "“(1) Quy cách, tiêu chuẩn & kiểm tra chất lượng; (2) Cam kết giao đủ [800] bộ trước hạn, mốc theo dõi & chế tài; (3) Đổi/bù hàng lỗi kịp hạn hoặc hoàn tiền, rõ trách nhiệm chi phí.”" },
-      { t: "Nghiệm thu tại kho (Câu 2.3)", v: "“Kiểm đếm, đối chiếu PO, kiểm tra theo tiêu chuẩn, cách ly ngay hàng lỗi và lập biên bản nghiệm thu trong ngày hàng về kho.”" },
-      { t: "Đàm phán NCC trễ & 30 ngày (Câu 3.3)", v: "“Yêu cầu [K] xác nhận lịch mới bằng văn bản & giao từng phần; hoàn/cấn trừ cọc ([6.000 USD]); giảm/hủy phần trễ & bồi hoàn. 30 ngày: ≥ 2 NCC dự phòng, OTIF ≥ 95%, khóa 100% lô cách ly ERP.”" }
+      { t: "3 điều khoản PO / Hợp đồng (Câu 1.3)", v: "“(1) Quy cách, tiêu chuẩn & kiểm tra chất lượng; (2) Cam kết giao đủ [800] bộ đạt chuẩn trước hạn, mốc theo dõi & chế tài chậm giao; (3) Đổi/bù hàng lỗi kịp hạn hoặc hoàn tiền, quy định rõ trách nhiệm chi phí.”" },
+      { t: "Quy trình nghiệm thu (Câu 2.3)", v: "“Kiểm đếm số lượng, đối chiếu PO, kiểm tra chất lượng theo tiêu chuẩn, cách ly ngay hàng lỗi và lập biên bản nghiệm thu trong ngày hàng về kho.”" },
+      { t: "Đàm phán với NCC trễ (Câu 3.3)", v: "“Đề nghị [NCC K] xác nhận lịch giao mới bằng văn bản & khả năng giao từng phần trước hạn; yêu cầu hoàn hoặc cấn trừ cọc ([6.000 USD]) theo thỏa thuận; đàm phán giảm/hủy lượng giao muộn và bồi hoàn chi phí phát sinh theo hợp đồng.”" },
+      { t: "3 biện pháp 30 ngày đo lường được (Câu 3.3)", v: "“(1) Thẩm định & phê duyệt ít nhất 02 NCC dự phòng; (2) Theo dõi OTIF hàng tuần, mục tiêu ≥ 95%; (3) Đối soát ERP với tồn khả dụng hàng ngày, mục tiêu 100% lô cách ly được khóa cấp phát.”" }
     ]
   }
 };
 
 let currentSubject = 'xnk';
-let currentView = 'visual';
+let currentView = 'map';
+let mapMode = 'detail'; // 'detail' (Chữ đầy đủ + Hình) | 'visual' (6 Infographic)
 let mastered = JSON.parse(localStorage.getItem('logistics_mastered_v1') || '{}');
 
 function selectSubject(s) {
@@ -373,7 +368,11 @@ function selectSubject(s) {
 }
 function selectView(v) {
   currentView = v;
-  ['visual','calc','fc','tmpl'].forEach(k => document.getElementById('sub-'+k).classList.toggle('active', k === v));
+  ['map','calc','fc','tmpl'].forEach(k => document.getElementById('sub-'+k).classList.toggle('active', k === v));
+  render();
+}
+function setMapMode(m) {
+  mapMode = m;
   render();
 }
 
@@ -382,9 +381,7 @@ function openLightbox(src, title) {
   document.getElementById('lbCap').textContent = title;
   document.getElementById('lightbox').classList.add('open');
 }
-function closeLightbox() {
-  document.getElementById('lightbox').classList.remove('open');
-}
+function closeLightbox() { document.getElementById('lightbox').classList.remove('open'); }
 document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
 
 function updateProgress() {
@@ -408,20 +405,44 @@ function render() {
   const area = document.getElementById('contentArea');
   const d = DATA[currentSubject];
 
-  if (currentView === 'visual') {
-    area.innerHTML = `<div class="visual-grid">${d.visuals.map(v => `
-      <div class="img-card" onclick="openLightbox('${v.img}', '${v.title}')">
-        <div class="img-card-top">
-          <span class="img-card-title">${v.title}</span>
-          <span class="badge ${v.cls}">${v.badge}</span>
+  if (currentView === 'map') {
+    const modeBar = `
+      <div class="mode-bar">
+        <button class="mode-btn ${mapMode === 'detail' ? 'active' : ''}" onclick="setMapMode('detail')">Chữ chi tiết + Hình minh họa</button>
+        <button class="mode-btn ${mapMode === 'visual' ? 'active' : ''}" onclick="setMapMode('visual')">Chỉ xem 6 Hình Infographic</button>
+      </div>`;
+
+    if (mapMode === 'detail') {
+      area.innerHTML = modeBar + `<div class="grid-3">${d.questions.map(q => `
+        <div class="card">
+          <div>
+            <div class="card-header">
+              <h3 style="font-size:1.02rem;color:var(--navy)">${q.title}</h3>
+              <span class="badge ${q.cls}">${q.badge}</span>
+            </div>
+            <ul class="clean">${q.points.map(p => `<li>${p}</li>`).join('')}</ul>
+          </div>
+          <div class="inline-img-box" onclick="openLightbox('${q.img}', '${q.title}')">
+            <img src="${q.img}" alt="${q.title}" loading="lazy" />
+            <div class="inline-img-cap"><span>Hình minh họa tóm tắt</span><span>Bấm phóng to ⤢</span></div>
+          </div>
         </div>
-        <div class="img-wrap"><img src="${v.img}" alt="${v.title}" loading="lazy" /></div>
-        <div class="img-card-foot">
-          <div>${v.tags.map(t => `<span class="pill">${t}</span>`).join(' ')}</div>
-          <span class="zoom-hint">Bấm để phóng to ⤢</span>
+      `).join('')}</div>`;
+    } else {
+      area.innerHTML = modeBar + `<div class="visual-grid">${d.visuals.map(v => `
+        <div class="img-card" onclick="openLightbox('${v.img}', '${v.title}')">
+          <div class="img-card-top">
+            <span class="img-card-title">${v.title}</span>
+            <span class="badge ${v.cls}">${v.badge}</span>
+          </div>
+          <div class="img-wrap"><img src="${v.img}" alt="${v.title}" loading="lazy" /></div>
+          <div class="img-card-foot">
+            <div>${v.tags.map(t => `<span class="pill">${t}</span>`).join(' ')}</div>
+            <span class="zoom-hint">Bấm để phóng to ⤢</span>
+          </div>
         </div>
-      </div>
-    `).join('')}</div>`;
+      `).join('')}</div>`;
+    }
   }
   else if (currentView === 'fc') {
     area.innerHTML = `<div class="fc-grid">${d.flashcards.map(f => `
@@ -431,16 +452,16 @@ function render() {
             <div><span class="badge b-blue">${f.tag}</span></div>
             <div class="fc-term">${f.q}</div>
             <div class="fc-foot">
-              <span>Bấm lật thẻ ↻</span>
-              <button class="btn ${mastered[f.id] ? 'btn-green' : 'btn-outline'}" style="padding:4px 10px;font-size:0.76rem" onclick="toggleMaster(event,'${f.id}')">${mastered[f.id] ? '✓ Đã thuộc' : 'Đã thuộc'}</button>
+              <span>Bấm để lật thẻ ↻</span>
+              <button class="btn ${mastered[f.id] ? 'btn-green' : 'btn-outline'}" style="padding:4px 10px;font-size:0.76rem" onclick="toggleMaster(event,'${f.id}')">${mastered[f.id] ? '✓ Đã thuộc' : 'Đánh dấu thuộc'}</button>
             </div>
           </div>
           <div class="fc-back">
-            <div style="font-size:0.76rem;font-weight:700;color:var(--blue)">ĐÁP ÁN</div>
+            <div style="font-size:0.76rem;font-weight:700;color:var(--blue)">ĐÁP ÁN CHUẨN</div>
             <div class="fc-ans">${f.a}</div>
             <div class="fc-foot">
-              <span>Bấm lật lại</span>
-              <button class="btn ${mastered[f.id] ? 'btn-green' : 'btn-outline'}" style="padding:4px 10px;font-size:0.76rem" onclick="toggleMaster(event,'${f.id}')">${mastered[f.id] ? '✓ Đã thuộc' : 'Đã thuộc'}</button>
+              <span>Bấm để lật lại</span>
+              <button class="btn ${mastered[f.id] ? 'btn-green' : 'btn-outline'}" style="padding:4px 10px;font-size:0.76rem" onclick="toggleMaster(event,'${f.id}')">${mastered[f.id] ? '✓ Đã thuộc' : 'Đánh dấu thuộc'}</button>
             </div>
           </div>
         </div>
@@ -448,7 +469,7 @@ function render() {
     `).join('')}</div>`;
   }
   else if (currentView === 'tmpl') {
-    area.innerHTML = `<div class="card"><div class="card-header"><h3 style="color:var(--navy)">Khung mẫu câu ngắn gọn — ${d.name}</h3><span class="badge b-teal">Học thuộc nhanh</span></div>
+    area.innerHTML = `<div class="card"><div class="card-header"><h3 style="color:var(--navy)">Khung mẫu câu học thuộc — ${d.name}</h3><span class="badge b-teal">Ăn trọn điểm tự luận</span></div>
       ${d.templates.map(t => `<div class="template-box"><strong>${t.t}</strong>${t.v}</div>`).join('')}
     </div>`;
   }
@@ -504,28 +525,28 @@ function calcXNK() {
   const r = (+document.getElementById('x_r').value || 0) / 100, loc = +document.getElementById('x_loc').value || 0;
   const k = 1.1 * r, cfr = fob + f, I = (k * cfr) / (1 - k), cif = cfr + I, total = cif + loc;
   document.getElementById('res_xnk').innerHTML = `
-    <div class="step-line"><strong>Bước 1:</strong> I = ${r} × 1,10 × (${fmt(cfr)} + I)</div>
-    <div class="step-line"><strong>Bước 2:</strong> ${(1 - k).toFixed(4)} × I = ${fmt(k * cfr)} → <strong>I = ${fmt(I)} USD</strong></div>
-    <div class="step-line"><strong>Bước 3:</strong> CIF = ${fmt(cfr)} + ${fmt(I)} = <strong>${fmt(cif)} USD</strong></div>
-    <div class="step-line final">Tổng chi phí trước thuế = ${fmt(total)} USD</div>`;
+    <div class="step-line"><strong>Bước 1 (Lập phương trình — 0,5đ):</strong><br>I = ${r} × 1,10 × (${fmt(cfr)} + I)</div>
+    <div class="step-line"><strong>Bước 2 (Giải I — 0,4đ):</strong><br>${(1 - k).toFixed(4)} × I = ${fmt(k * cfr)} → <strong>I = ${fmt(I)} USD</strong></div>
+    <div class="step-line"><strong>Bước 3 (Tính CIF):</strong><br>CIF = ${fmt(cfr)} + ${fmt(I)} = <strong>${fmt(cif)} USD</strong></div>
+    <div class="step-line final">Tổng chi phí trước thuế = CIF + Local = ${fmt(total)} USD</div>`;
 }
 function calcCCU() {
   const q = +document.getElementById('c_q').value || 0, p1 = +document.getElementById('c_p1').value || 0, p0 = +document.getElementById('c_p0').value || 0;
   const f0 = +document.getElementById('c_f0').value || 0, f1 = +document.getElementById('c_f1').value || 0;
   const dCost = q * (p1 - p0), saved = f0 - f1, net = saved - dCost;
   document.getElementById('res_ccu').innerHTML = `
-    <div class="step-line"><strong>Bước 1:</strong> ΔChi phí = ${fmt(q)} × (${p1} − ${p0}) = <strong>${fmt(dCost)} USD</strong></div>
-    <div class="step-line"><strong>Bước 2:</strong> Phạt tránh = ${fmt(f0)} − ${fmt(f1)} = <strong>${fmt(saved)} USD</strong></div>
-    <div class="step-line final">Lợi ích ròng = ${net >= 0 ? '+' : ''}${fmt(net)} USD → ${net > 0 ? 'NÊN MUA' : 'CÂN NHẮC'}</div>`;
+    <div class="step-line"><strong>Bước 1 (Chi phí tăng thêm):</strong><br>ΔChi phí = ${fmt(q)} × (${p1} − ${p0}) = <strong>${fmt(dCost)} USD</strong></div>
+    <div class="step-line"><strong>Bước 2 (Tiền phạt tránh được):</strong><br>Phạt tránh = ${fmt(f0)} − ${fmt(f1)} = <strong>${fmt(saved)} USD</strong></div>
+    <div class="step-line final">Lợi ích ròng = ${net >= 0 ? '+' : ''}${fmt(net)} USD → ${net > 0 ? 'NÊN MUA DỰ PHÒNG' : 'CÂN NHẮC LẠI'}</div>`;
 }
 function calcTM() {
   const n = +document.getElementById('t_n').value || 0, err = +document.getElementById('t_err').value || 0;
   const p = +document.getElementById('t_p').value || 0, fix = +document.getElementById('t_fix').value || 0;
   const gr = 1 - err / 100, rawQ = gr > 0 ? n / gr : 0, Q = Math.ceil(rawQ), total = Q * p + fix;
   document.getElementById('res_tm').innerHTML = `
-    <div class="step-line"><strong>Bước 1:</strong> Q = Làm tròn lên [${fmt(n)} / (1 − ${err}%)] = ceil(${fmt(rawQ)})</div>
-    <div class="step-line"><strong>Bước 2:</strong> <strong>Q = ${fmt(Q)} đơn vị</strong> (Kỳ vọng tốt: ${fmt(Q * gr)})</div>
-    <div class="step-line final">Tổng chi phí TCO = ${fmt(total)} USD</div>`;
+    <div class="step-line"><strong>Bước 1 (Công thức — 0,25đ):</strong><br>Q = Làm tròn lên [${fmt(n)} / (1 − ${err}%)] = ceil(${fmt(rawQ)})</div>
+    <div class="step-line"><strong>Bước 2 (Lượng đặt tối thiểu):</strong><br><strong>Q = ${fmt(Q)} đơn vị</strong> (Kỳ vọng đạt chuẩn: ${fmt(Q * gr)} đv)</div>
+    <div class="step-line final">Tổng chi phí về kho (TCO) = ${fmt(total)} USD</div>`;
 }
 
 let totalSec = 90 * 60, timerId = null;
