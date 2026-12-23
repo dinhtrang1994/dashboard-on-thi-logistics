@@ -81,6 +81,7 @@
   .inline-img-cap { padding: 6px 10px; font-size: 0.78rem; color: var(--muted); font-weight: 600; display: flex; justify-content: space-between; }
 
   .img-card { background: #fff; border-radius: 16px; border: 1px solid var(--border); overflow: hidden; box-shadow: 0 3px 10px rgba(15,23,42,0.05); transition: transform 0.18s, box-shadow 0.18s; cursor: zoom-in; }
+  .img-card.full-span { grid-column: 1 / -1; }
   .img-card:hover { transform: translateY(-3px); box-shadow: 0 10px 24px rgba(15,41,66,0.12); border-color: #93c5fd; }
   .img-card-top { padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; background: #f8fafc; border-bottom: 1px solid var(--border); }
   .img-card-title { font-size: 0.96rem; font-weight: 700; color: var(--navy); }
@@ -238,6 +239,7 @@ const DATA = {
       }
     ],
     visuals: [
+      { title: "Bản đồ Tổng ôn 1 trang — Toàn bộ Quản trị XNK (LOG204V1)", img: "images/fig_xnk_tong_on_poster.png", badge: "Poster Tổng hợp", cls: "b-amber", full: true, tags: ["Đủ 3 Câu", "Công thức CIF", "FOB vs CIF", "90 phút"] },
       { title: "Câu 1 (3,0đ): 5 Trụ cột chọn đơn hàng XK", img: "images/fig1_cau1_don_hang_xk.png", badge: "25 phút", cls: "b-blue", tags: ["Thu ròng USD/VND", "Tồn kho", "Đàm phán"] },
       { title: "Câu 2 (3,0đ): Quy đổi FOB → CIF & Trễ tàu", img: "images/fig2_cau2_bao_gia_nk.png", badge: "25 phút", cls: "b-teal", tags: ["FOB → CIF", "Local charges", "Dự phòng trễ"] },
       { title: "Câu 3 (4,0đ): 7 Lỗ hổng Hợp đồng XNK", img: "images/fig3_cau3_hop_dong_xnk.png", badge: "35 phút", cls: "b-purple", tags: ["Lỗi hay gặp", "Cách sửa chuẩn"] },
@@ -450,7 +452,7 @@ function render() {
       `).join('')}</div>`;
     } else {
       area.innerHTML = modeBar + `<div class="visual-grid">${d.visuals.map(v => `
-        <div class="img-card" onclick="openLightbox('${v.img}', '${v.title}')">
+        <div class="img-card ${v.full ? 'full-span' : ''}" onclick="openLightbox('${v.img}', '${v.title}')">
           <div class="img-card-top">
             <span class="img-card-title">${v.title}</span>
             <span class="badge ${v.cls}">${v.badge}</span>
