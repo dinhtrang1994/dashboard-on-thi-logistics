@@ -122,6 +122,23 @@
   .template-box strong { color: var(--navy); display: block; margin-bottom: 4px; }
 
   @media (max-width: 860px) { .tabs, .visual-grid, .calc-layout { grid-template-columns: 1fr; } }
+
+  .syn-search {
+    width: 100%; max-width: 440px; padding: 9px 14px; border-radius: 10px;
+    border: 1.5px solid #cbd5e1; font-size: 0.94rem; margin-bottom: 14px;
+  }
+  .syn-search:focus { outline: none; border-color: var(--blue); }
+  .syn-table-wrap { overflow-x: auto; }
+  table.syn-table { width: 100%; border-collapse: collapse; font-size: 0.91rem; }
+  table.syn-table th {
+    background: var(--navy); color: #fff; text-align: left; padding: 10px 12px; font-weight: 700;
+  }
+  table.syn-table td { padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  table.syn-table tr:nth-child(even) td { background: #f8fafc; }
+  table.syn-table td.col-term { font-weight: 700; color: var(--navy); width: 22%; }
+  table.syn-table td.col-alt { color: var(--blue); font-weight: 600; width: 38%; }
+  table.syn-table td.col-act { color: var(--text); width: 40%; }
+
 </style>
 </head>
 <body>
@@ -170,6 +187,7 @@
     <button class="sub-btn" id="sub-calc" onclick="selectView('calc')">Máy tính công thức từng bước</button>
     <button class="sub-btn" id="sub-fc" onclick="selectView('fc')">Flashcards Thuật ngữ</button>
     <button class="sub-btn" id="sub-tmpl" onclick="selectView('tmpl')">Khung mẫu câu ăn điểm</button>
+    <button class="sub-btn" id="sub-syn" onclick="selectView('syn')">Giải mã từ đồng nghĩa</button>
   </div>
 
   <div id="contentArea"></div>
@@ -356,6 +374,8 @@ const DATA = {
   }
 };
 
+
+const SYNONYMS = {"xnk": [{"t": "Thu ròng dự kiến", "a": "Doanh thu thuần; Tiền thực thu sau chi phí; Số tiền ròng thu về; Net proceeds / Net revenue", "d": "Doanh thu − (Phí theo tấn × SL) − Phí theo lô; nhớ tính thêm Thu ròng/tấn & quy đổi VND."}, {"t": "L/C trả ngay (At sight L/C)", "a": "Thư tín dụng thanh toán ngay khi xuất trình chứng từ; Tín dụng chứng từ trả ngay; Irrevocable L/C at sight", "d": "An toàn cao nhờ ngân hàng bảo lãnh, nhưng phí cao & có rủi ro sai biệt chứng từ."}, {"t": "Sai biệt chứng từ L/C", "a": "Bất hợp lệ bộ chứng từ; Chứng từ không phù hợp điều kiện L/C; Discrepancy", "d": "Rủi ro bị ngân hàng từ chối/trì hoãn thanh toán dù hàng đã giao lên tàu."}, {"t": "T/T đặt cọc / trả trước", "a": "Chuyển tiền bằng điện ứng trước; Thanh toán trước một phần; Advance payment / Down payment / Deposit", "d": "Giảm rủi ro cho người bán; khi đàm phán luôn đề xuất tăng tỷ lệ đặt cọc."}, {"t": "Bản scan B/L", "a": "Vận đơn bản sao; Bản chụp vận đơn điện tử; Copy B/L; Non-negotiable B/L", "d": "Rủi ro cao nếu trả tiền sau khi nhận bản scan vì người bán dễ mất kiểm soát thu tiền."}, {"t": "B/L gốc (Original B/L)", "a": "Bộ vận đơn đường biển bản chính; Chứng từ sở hữu hàng hóa gốc; Full set of Original B/L", "d": "Công cụ giữ hàng: chỉ giao B/L gốc sau khi nhận đủ tiền (hoặc thanh toán trước giải phóng hàng)."}, {"t": "Hạn lên tàu", "a": "Ngày giao hàng muộn nhất lên tàu; Hạn chót xếp hàng; Latest shipment date / Last date of shipment", "d": "So sánh với (Ngày hiện tại + Ngày xử lý hàng) và lịch tàu dự kiến để kiểm tra độ trễ."}, {"t": "Lịch tàu dự kiến (ETD / ETA)", "a": "Ngày tàu khởi hành / cập cảng dự kiến; Estimated sailing / arrival date", "d": "Lưu ý: ETA chỉ mang tính dự kiến, KHÔNG làm thay đổi điểm chuyển rủi ro của điều kiện CIF."}, {"t": "Giờ Cut-off", "a": "Hạn chót hạ bãi / đóng hàng / nộp chứng từ (SI, VGM); Closing time", "d": "Trễ cut-off sẽ bị rớt tàu → phải xác minh kỹ trước khi ký hợp đồng."}, {"t": "Phí địa phương (Local charges)", "a": "Phụ phí tại cảng đến; Phí bốc dỡ & chứng từ cảng đích (THC, D/O, CIC, vệ sinh cont); Destination charges", "d": "Thường CHƯA gồm trong giá FOB/CIF → phải cộng vào khi tính tổng chi phí nhập khẩu."}, {"t": "Bảo hiểm trên 110% CIF", "a": "Giá trị bảo hiểm bằng 110% trị giá CIF; Bảo hiểm cộng thêm 10% lãi dự kiến; Insured value = 110% CIF", "d": "Lập phương trình I = r × 1,10 × (FOB + F + I) rồi giải I = [1,10×r×(FOB+F)] / (1 − 1,10×r)."}, {"t": "Bảo hiểm tối thiểu theo CIF", "a": "Điều kiện bảo hiểm loại C; Bảo hiểm phạm vi cơ bản; Minimum cover / ICC(C)", "d": "Chỉ bảo vệ rủi ro cơ bản; với máy móc giá trị cao cần cân nhắc nâng lên ICC(A)."}, {"t": "Tổng chi phí trước thuế", "a": "Tổng giá vốn nhập khẩu chưa gồm thuế NK & VAT; Landed cost before duties", "d": "Tổng chi phí trước thuế = CIF + Phí địa phương (dùng để so sánh công bằng các báo giá)."}, {"t": "Dung sai (±% at buyer's option)", "a": "Biên độ dao động số lượng theo quyền chọn bên mua; Quyền tăng/giảm đơn phương; Quantity tolerance", "d": "Bất lợi nếu tăng tối đa vượt năng lực đạt chuẩn → sửa: chốt cứng, không dung sai nếu chưa ký phụ lục."}, {"t": "Chất lượng chủ quan ('acceptable to buyer')", "a": "Tiêu chuẩn cảm tính; Đạt yêu cầu theo đánh giá đơn phương của bên mua; Subjective quality", "d": "Dễ bị từ chối nhận hàng/trì hoãn thanh toán → sửa: theo mẫu & bảng chỉ tiêu ký trước."}, {"t": "Phạt không giới hạn ('without limitation')", "a": "Chế tài phạt vi phạm không có mức trần; Uncapped penalty / liquidated damages", "d": "Có thể vượt giá trị hợp đồng → sửa: ~0,1%/ngày trên phần vi phạm do lỗi bán, trần 5%–8%."}, {"t": "Tranh chấp ('To be agreed later')", "a": "Điều khoản giải quyết tranh chấp bỏ ngỏ / chưa xác định; Pathological clause", "d": "Không thể thi hành → sửa đủ 5 yếu tố: thương lượng 30 ngày, VIAC, địa điểm, ngôn ngữ, Luật VN/CISG."}], "ccu": [{"t": "Tồn kho khả dụng / đạt chuẩn", "a": "Tồn kho sẵn sàng xuất; Hàng khả dụng cho sản xuất; Available-to-Promise (ATP); Usable stock", "d": "Chỉ tính số lượng đạt chuẩn được phép xuất kho để lập kế hoạch (KHÔNG dùng số tổng ERP)."}, {"t": "Hàng cách ly trên ERP", "a": "Hàng phong tỏa chờ kiểm định; Hàng bị giữ lại chưa đạt QC; Quarantine / Blocked / On-hold stock", "d": "Nguyên nhân gây sai lệch ERP vs thực tế → phải trừ ra khỏi tồn khả dụng & khóa cấp phát."}, {"t": "MOQ (Minimum Order Quantity)", "a": "Số lượng đặt hàng tối thiểu; Cỡ lô đặt tối thiểu NCC yêu cầu", "d": "Mọi phương án đặt hàng cho NCC đó không được thấp hơn MOQ."}, {"t": "Năng lực giao tối đa", "a": "Trần cung ứng; Công suất đáp ứng tối đa; Supply capacity / Maximum allocation", "d": "Không được đặt vượt trần này; nếu thiếu phải phối hợp thêm NCC thứ hai."}, {"t": "Tỷ lệ lỗi dự kiến", "a": "Tỷ lệ phế phẩm ước tính; Tỷ lệ hàng không đạt chuẩn kỳ vọng; Expected defect / scrap rate", "d": "Dùng để tính hàng đạt chuẩn kỳ vọng = Q × (1 − tỷ lệ lỗi)."}, {"t": "Hàng đạt chuẩn kỳ vọng", "a": "Sản lượng tốt ước tính; Số lượng khả dụng theo giá trị kỳ vọng; Expected good yield", "d": "Chỉ là giá trị trung bình dự kiến, KHÔNG bảo đảm chắc chắn 100% số thực nhận."}, {"t": "Thời gian giao hàng (Lead time)", "a": "Chu kỳ cung ứng; Thời gian vận chuyển & thông quan về kho; Replenishment lead time", "d": "Cộng Ngày quyết định + Lead time (gồm cả ngày thông quan!) rồi so với Hạn đưa vào chuyền."}, {"t": "Phạt dừng chuyền / Đứt chuyền", "a": "Thiệt hại gián đoạn sản xuất; Chi phí ngừng dây chuyền; Line-down cost / Stoppage penalty", "d": "Dùng làm căn cứ tài chính để quyết định chọn NCC giao nhanh hoặc vận tải khẩn."}, {"t": "Tồn đệm (Safety stock)", "a": "Tồn kho an toàn; Dự trữ phòng ngừa biến động; Buffer stock", "d": "Khi tồn cuối = 0 nghĩa là không có tồn đệm → rủi ro cao nếu phát sinh trễ hoặc hàng lỗi."}, {"t": "Chuyển sang vận tải hàng không", "a": "Vận chuyển khẩn đường bay; Air expedite; Chuyển đổi phương thức (Modal shift Sea → Air)", "d": "Chỉ chuyển ĐÚNG lượng thiếu sang Air (≤ trần cho phép) để cứu hạn giao với chi phí thấp nhất."}, {"t": "Chi phí tăng thêm (ΔChi phí)", "a": "Phần chi phí đội lên so với chuẩn; Chênh lệch giá/cước; Incremental cost / Premium freight", "d": "ΔCước = Q_air × (Cước_air − Cước_sea); hoặc ΔMua = Q × (Giá dự phòng − Giá chuẩn)."}, {"t": "Phạt tránh được & Lợi ích ròng", "a": "Khoản phạt tiết kiệm được; Hiệu quả tài chính ròng của phương án ứng phó; Avoided penalty & Net benefit", "d": "Lợi ích ròng = (Phạt cũ − Phạt mới) − ΔChi phí. Kiểm tra thêm hạn mức tăng thêm & tiền cọc 100%."}, {"t": "Ưu tiên theo chi phí phạt", "a": "Phân bổ hàng theo mức độ thiệt hại; Priority allocation by penalty cost", "d": "Khi thiếu hàng, luôn giao đủ cho khách hàng có mức phạt/đơn vị cao hơn trước."}, {"t": "Kế hoạch ứng phó 72 giờ đầu", "a": "Kịch bản xử lý khủng hoảng 3 ngày đầu; Kế hoạch hành động tức thời; Short-term crisis response plan", "d": "Chia rõ 3 khung giờ: 0–24h (xác minh & giữ suất), 24–48h (đặt hàng & lập lịch), 48–72h (báo khách & theo dõi)."}, {"t": "Chỉ số cảnh báo sớm (EWI)", "a": "Thước đo rủi ro sớm; Chỉ báo phát hiện đứt gãy; Early Warning Indicators", "d": "Nhớ 3 chỉ số: Số ngày tồn kho khả dụng; Tỷ lệ giao đúng hạn NCC; Thiếu hụt dự báo theo tuần."}, {"t": "Linh kiện thay thế chưa phê duyệt", "a": "Vật tư thay thế chưa thẩm định kỹ thuật; Unqualified substitute; Pending engineering approval", "d": "Tuyệt đối KHÔNG tính là nguồn khả dụng vì rủi ro không tương thích, lỗi hàng loạt & vi phạm HĐ."}], "thumua": [{"t": "Giá niêm yết", "a": "Đơn giá chào hàng ban đầu; Giá bề mặt chưa gồm phụ phí; Quoted price / Base unit price", "d": "BẪY: Không bao giờ chọn NCC chỉ dựa vào giá niêm yết mà bỏ qua cước, kiểm định & lỗi."}, {"t": "Tổng chi phí về kho (TCO)", "a": "Tổng chi phí sở hữu; Giá thành thực tế tại kho; Total Landed Cost / Total Cost of Ownership", "d": "TCO = Q × (Giá mua + Cước/Thuế/Kiểm tra) + Phí cố định/lô. Dùng TCO để so sánh công bằng."}, {"t": "Lượng đặt danh nghĩa", "a": "Đặt đúng bằng nhu cầu thuần (bỏ qua lỗi); Nominal order quantity", "d": "Nếu có tỷ lệ lỗi mà đặt danh nghĩa thì chắc chắn sẽ bị thiếu hàng đạt chuẩn."}, {"t": "Lượng đặt tối thiểu đủ chuẩn (Q)", "a": "Số lượng đặt bù hao hụt/lỗi; Gross order quantity adjusted for yield", "d": "Công thức vàng: Q = Làm tròn lên [N / (1 − tỷ lệ lỗi)]. TUYỆT ĐỐI KHÔNG lấy N × (1 + lỗi)!"}, {"t": "Phí kiểm định cố định / lô", "a": "Chi phí kiểm tra trọn gói theo đơn hàng; Fixed lot/batch inspection cost", "d": "Cộng 1 lần vào tổng chi phí lô hàng (KHÔNG nhân với số lượng Q)."}, {"t": "Thiệt hại dừng chuyền / ngày", "a": "Chi phí ngừng sản xuất do thiếu vật tư; Line-down cost / Downtime loss", "d": "So sánh chênh lệch giá giữa 2 NCC với thiệt hại dừng chuyền/ngày để bảo vệ lựa chọn NCC nhanh."}, {"t": "PO (Purchase Order)", "a": "Đơn đặt hàng chính thức; Lệnh mua hàng gửi NCC", "d": "Cần đủ 3 nhóm điều khoản: (1) Chất lượng, (2) Tiến độ & chế tài, (3) Đổi/bù/hoàn tiền hàng lỗi."}, {"t": "Nghiệm thu tại kho", "a": "Kiểm nhận hàng đầu vào; IQC (Incoming Quality Control); Receiving inspection", "d": "Kiểm đếm, đối chiếu PO, kiểm tra theo chuẩn, cách ly hàng lỗi & lập biên bản trong ngày nhận."}, {"t": "OTIF (On-Time In-Full)", "a": "Tỷ lệ giao hàng đúng hạn và đủ lượng đạt chuẩn; Perfect order delivery rate", "d": "OTIF = (Số đơn giao đúng hạn & đủ chuẩn / Tổng số đơn) × 100%. Mục tiêu chuẩn ≥ 95%."}, {"t": "Tỷ lệ lỗi (Defect rate)", "a": "Tỷ lệ hàng không đạt chuẩn; Tỷ lệ phế phẩm đầu vào; Reject rate", "d": "Tỷ lệ lỗi = (Số sản phẩm lỗi / Tổng số sản phẩm kiểm tra) × 100%."}, {"t": "Hàng cách ly ERP & Chip chưa duyệt", "a": "Tồn kho phong tỏa chờ kiểm định; Vật tư thay thế chưa có kết luận tương thích; Quarantine / Unapproved part", "d": "Loại trừ hoàn toàn khỏi nguồn cung khả dụng khi tính mức thiếu hụt thực tế."}, {"t": "Hạn mức tiền mặt mua khẩn", "a": "Trần ngân sách chi khẩn cấp; Quỹ tiền mặt khả dụng tức thời; Emergency cash limit", "d": "Tổng chi phí mua khẩn kết hợp (ưu tiên NCC rẻ trước) phải ≤ hạn mức này."}, {"t": "Chênh lệch phạt vs mua khẩn", "a": "Khoản thiệt hại tránh được so với phương án chờ đợi; Penalty avoided vs emergency spend", "d": "LƯU Ý BẪY: Đây KHÔNG phải lợi nhuận ròng vì chưa xét nghĩa vụ/tiền cọc của đơn hàng cũ."}, {"t": "Hoàn hoặc cấn trừ tiền cọc", "a": "Thu hồi khoản ứng trước; Khấu trừ tiền cọc sang đơn/chi phí khác; Deposit refund or offset", "d": "Tính ra số USD tiền cọc cụ thể (= Q_cũ × Đơn giá × % cọc) khi viết nội dung đàm phán."}, {"t": "Giao từng phần (Partial shipment)", "a": "Chia nhỏ lô giao trước phần có sẵn; Staggered / Split delivery", "d": "Đề nghị NCC giao trễ giao trước một phần kịp hạn để giảm thiếu hụt."}, {"t": "Biện pháp kiểm soát đo lường được", "a": "Hành động phòng ngừa rủi ro có KPI/con số mục tiêu (SMART); Measurable risk controls", "d": "Phải gắn con số cụ thể: ≥ 2 NCC dự phòng; OTIF ≥ 95%/tuần; khóa cấp phát 100% lô cách ly."}]};
 let currentSubject = 'xnk';
 let currentView = 'map';
 let mapMode = 'detail'; // 'detail' (Chữ đầy đủ + Hình) | 'visual' (6 Infographic)
@@ -368,7 +388,7 @@ function selectSubject(s) {
 }
 function selectView(v) {
   currentView = v;
-  ['map','calc','fc','tmpl'].forEach(k => document.getElementById('sub-'+k).classList.toggle('active', k === v));
+  ['map','calc','fc','tmpl','syn'].forEach(k => document.getElementById('sub-'+k).classList.toggle('active', k === v));
   render();
 }
 function setMapMode(m) {
@@ -476,6 +496,41 @@ function render() {
   else if (currentView === 'calc') {
     renderCalc(area, d);
   }
+  else if (currentView === 'syn') {
+    const list = SYNONYMS[currentSubject] || [];
+    area.innerHTML = `<div class="card">
+      <div class="card-header">
+        <h3 style="color:var(--navy)">Bảng đối chiếu thuật ngữ đồng nghĩa — ${d.name}</h3>
+        <span class="badge b-amber">${list.length} cụm từ trọng tâm</span>
+      </div>
+      <p style="font-size:0.88rem;color:var(--muted);margin-bottom:10px">Khi giảng viên đổi cách diễn đạt trong đề thi thật, tra nhanh cột giữa để nhận diện đúng bản chất và công thức xử lý.</p>
+      <input class="syn-search" id="synQuery" type="text" placeholder="Gõ từ khóa cần tra (VD: CIF, cách ly, OTIF, cọc, TCO...)" oninput="filterSyn()" />
+      <div class="syn-table-wrap">
+        <table class="syn-table">
+          <thead><tr><th>Cụm từ trong Đề mẫu</th><th>Cách diễn đạt khác có thể gặp trong Đề thật</th><th>Bản chất & Cách xử lý / Công thức</th></tr></thead>
+          <tbody id="synBody"></tbody>
+        </table>
+      </div>
+    </div>`;
+    filterSyn();
+  }
+
+}
+
+
+function filterSyn() {
+  const q = (document.getElementById('synQuery')?.value || '').trim().toLowerCase();
+  const list = (SYNONYMS[currentSubject] || []).filter(r =>
+    !q || r.t.toLowerCase().includes(q) || r.a.toLowerCase().includes(q) || r.d.toLowerCase().includes(q)
+  );
+  const body = document.getElementById('synBody');
+  if (!body) return;
+  body.innerHTML = list.length ? list.map(r => `
+    <tr>
+      <td class="col-term">${r.t}</td>
+      <td class="col-alt">${r.a}</td>
+      <td class="col-act">${r.d}</td>
+    </tr>`).join('') : '<tr><td colspan="3" style="text-align:center;color:var(--muted);padding:18px">Không tìm thấy cụm từ phù hợp.</td></tr>';
 }
 
 function renderCalc(area, d) {
