@@ -111,32 +111,55 @@ let curIdx = 0; // 0..4
 let savedScores = JSON.parse(localStorage.getItem('lab15_scores_v1') || '{}');
 let activeAnswers = {};
 
-// ==================== 15 EXAM GENERATORS (3 SUBJECTS x 5 EXAMS) ====================
+// ==================== 15 FULL-LENGTH REALISTIC EXAM GENERATORS (3 SUBJECTS x 5 EXAMS) ====================
 const XNK_SEEDS = [
-  { co:"Hoàng Gia", prod:"hạt điều", qA:80, pA:6200, loc:120, bankA:1200, fobM:92000, fM:5200, rM:0.4, locM:1450, cifN:98800, cartons:3000, pCart:32, tol:15, pen:1.5 },
-  { co:"Mekong Agro", prod:"cà phê nhân", qA:60, pA:4500, loc:100, bankA:900, fobM:80000, fM:4800, rM:0.5, locM:1200, cifN:86500, cartons:2000, pCart:40, tol:10, pen:1.2 },
-  { co:"Tây Nguyên Spice", prod:"hồ tiêu đen", qA:50, pA:5800, loc:110, bankA:800, fobM:110000, fM:6000, rM:0.4, locM:1600, cifN:118500, cartons:2500, pCart:30, tol:20, pen:1.5 },
-  { co:"Đông Nam Food", prod:"gạo thơm ST25", qA:100, pA:1100, loc:80, bankA:600, fobM:75000, fM:4200, rM:0.3, locM:1100, cifN:81000, cartons:4000, pCart:25, tol:15, pen:1.0 },
-  { co:"Bình Minh Export", prod:"trái cây sấy", qA:40, pA:7200, loc:150, bankA:1000, fobM:64000, fM:3800, rM:0.5, locM:1000, cifN:69500, cartons:1800, pCart:35, tol:15, pen:2.0 }
+  { co:"Hoàng Gia (Bình Phước)", prod:"hạt điều nhân", qA:80, pA:6200, loc:120, bankA:1200, fobM:92000, fM:5200, rM:0.4, locM:1450, cifN:98800, cartons:3000, pCart:32, tol:15, pen:1.5, port:"Busan" },
+  { co:"Mekong Agro (Đắk Lắk)", prod:"cà phê nhân Robusta", qA:60, pA:4500, loc:100, bankA:900, fobM:80000, fM:4800, rM:0.5, locM:1200, cifN:86500, cartons:2000, pCart:40, tol:10, pen:1.2, port:"Tokyo" },
+  { co:"Tây Nguyên Spice (Gia Lai)", prod:"hồ tiêu đen", qA:50, pA:5800, loc:110, bankA:800, fobM:110000, fM:6000, rM:0.4, locM:1600, cifN:118500, cartons:2500, pCart:30, tol:20, pen:1.5, port:"Rotterdam" },
+  { co:"Đông Nam Food (Sóc Trăng)", prod:"gạo thơm ST25", qA:100, pA:1100, loc:80, bankA:600, fobM:75000, fM:4200, rM:0.3, locM:1100, cifN:81000, cartons:4000, pCart:25, tol:15, pen:1.0, port:"Singapore" },
+  { co:"Bình Minh Export (Tiền Giang)", prod:"trái cây sấy dẻo", qA:40, pA:7200, loc:150, bankA:1000, fobM:64000, fM:3800, rM:0.5, locM:1000, cifN:69500, cartons:1800, pCart:35, tol:15, pen:2.0, port:"Hamburg" }
 ];
 
 const CCU_SEEDS = [
-  { co:"May Hòa Bình", tot:54000, later:4000, inv:8000, capQ:30000, pQ:3.4, errQ:2, pR:3.5, errR:1, rQty:13000, erp:1200, quar:200, d1:350, d2:450, d3:600, airC:14, seaC:4, s1:6000, aD:3000, aP:15, bD:1000, bP:5, bakQ:4000, pBak:18, pStd:12 },
-  { co:"May Minh Long", tot:73000, later:3000, inv:10000, capQ:45000, pQ:3.3, errQ:1, pR:3.35, errR:0.5, rQty:16000, erp:1550, quar:250, d1:450, d2:550, d3:800, airC:13, seaC:3, s1:8000, aD:4000, aP:14, bD:1000, bP:6, bakQ:5000, pBak:20, pStd:14 },
-  { co:"Dệt An Giang", tot:62000, later:2000, inv:12000, capQ:35000, pQ:3.0, errQ:2, pR:3.2, errR:1, rQty:14000, erp:1000, quar:150, d1:300, d2:350, d3:500, airC:15, seaC:5, s1:7000, aD:3500, aP:16, bD:1000, bP:4, bakQ:4500, pBak:22, pStd:15 },
-  { co:"May Sông Hồng", tot:45000, later:5000, inv:5000, capQ:25000, pQ:3.6, errQ:2, pR:3.8, errR:1, rQty:11000, erp:1400, quar:300, d1:400, d2:400, d3:700, airC:12, seaC:4, s1:5000, aD:2500, aP:12, bD:500, bP:5, bakQ:3000, pBak:19, pStd:13 },
-  { co:"May Việt Tiến", tot:85000, later:5000, inv:10000, capQ:50000, pQ:3.1, errQ:1, pR:3.3, errR:0.5, rQty:21000, erp:1800, quar:200, d1:500, d2:600, d3:900, airC:16, seaC:4, s1:9000, aD:4500, aP:15, bD:1500, bP:5, bakQ:6000, pBak:21, pStd:15 }
+  { co:"May Hòa Bình (Bình Dương)", tot:54000, later:4000, inv:8000, capQ:30000, pQ:3.4, errQ:2, pR:3.5, errR:1, rQty:13000, erp:1200, quar:200, d1:350, d2:450, d3:600, airC:14, seaC:4, s1:6000, aD:3000, aP:15, bD:1000, bP:5, bakQ:4000, pBak:18, pStd:12 },
+  { co:"May Minh Long (Đồng Nai)", tot:73000, later:3000, inv:10000, capQ:45000, pQ:3.3, errQ:1, pR:3.35, errR:0.5, rQty:16000, erp:1550, quar:250, d1:450, d2:550, d3:800, airC:13, seaC:3, s1:8000, aD:4000, aP:14, bD:1000, bP:6, bakQ:5000, pBak:20, pStd:14 },
+  { co:"Dệt An Giang (Long An)", tot:62000, later:2000, inv:12000, capQ:35000, pQ:3.0, errQ:2, pR:3.2, errR:1, rQty:14000, erp:1000, quar:150, d1:300, d2:350, d3:500, airC:15, seaC:5, s1:7000, aD:3500, aP:16, bD:1000, bP:4, bakQ:4500, pBak:22, pStd:15 },
+  { co:"May Sông Hồng (Nam Định)", tot:45000, later:5000, inv:5000, capQ:25000, pQ:3.6, errQ:2, pR:3.8, errR:1, rQty:11000, erp:1400, quar:300, d1:400, d2:400, d3:700, airC:12, seaC:4, s1:5000, aD:2500, aP:12, bD:500, bP:5, bakQ:3000, pBak:19, pStd:13 },
+  { co:"May Việt Tiến (TP.HCM)", tot:85000, later:5000, inv:10000, capQ:50000, pQ:3.1, errQ:1, pR:3.3, errR:0.5, rQty:21000, erp:1800, quar:200, d1:500, d2:600, d3:900, airC:16, seaC:4, s1:9000, aD:4500, aP:15, bD:1500, bP:5, bakQ:6000, pBak:21, pStd:15 }
 ];
 
 const TM_SEEDS = [
-  { co:"Cơ khí An Phú", n1:800, pA:97, errA:5, pB:103, errB:2, n2:4000, pX:20, fixX:800, errX:4, pY:19, errY:1, need3:1500, avail3:600, sCap:700, sP:31, vP:35, pen3:50, kQ:1000, kP:24, dep:25 },
-  { co:"Nội thất Đại Nam", n1:1000, pA:85, errA:4, pB:90, errB:1, n2:3000, pX:22, fixX:600, errX:5, pY:21, errY:2, need3:1200, avail3:400, sCap:500, sP:28, vP:32, pen3:45, kQ:800, kP:20, dep:30 },
-  { co:"Điện tử Đông Á", n1:600, pA:110, errA:5, pB:118, errB:2, n2:5000, pX:16, fixX:1000, errX:4, pY:15.5, errY:1, need3:2000, avail3:800, sCap:900, sP:30, vP:36, pen3:55, kQ:1200, kP:25, dep:20 },
-  { co:"Thiết bị Thăng Long", n1:900, pA:75, errA:6, pB:80, errB:2, n2:2500, pX:25, fixX:500, errX:3, pY:24, errY:1, need3:1600, avail3:700, sCap:600, sP:33, vP:38, pen3:60, kQ:1000, kP:26, dep:25 },
-  { co:"Nhựa Bình Minh", n1:1200, pA:62, errA:5, pB:66, errB:1, n2:4500, pX:19, fixX:900, errX:5, pY:18.5, errY:1, need3:1800, avail3:500, sCap:800, sP:29, vP:34, pen3:50, kQ:1500, kP:22, dep:20 }
+  { co:"Cơ khí An Phú (Bình Dương)", n1:800, pA:97, errA:5, pB:103, errB:2, n2:4000, pX:20, fixX:800, errX:4, pY:19, errY:1, need3:1500, avail3:600, sCap:700, sP:31, vP:35, pen3:50, kQ:1000, kP:24, dep:25 },
+  { co:"Nội thất Đại Nam (Đồng Nai)", n1:1000, pA:85, errA:4, pB:90, errB:1, n2:3000, pX:22, fixX:600, errX:5, pY:21, errY:2, need3:1200, avail3:400, sCap:500, sP:28, vP:32, pen3:45, kQ:800, kP:20, dep:30 },
+  { co:"Điện tử Đông Á (Bắc Ninh)", n1:600, pA:110, errA:5, pB:118, errB:2, n2:5000, pX:16, fixX:1000, errX:4, pY:15.5, errY:1, need3:2000, avail3:800, sCap:900, sP:30, vP:36, pen3:55, kQ:1200, kP:25, dep:20 },
+  { co:"Thiết bị Thăng Long (Hà Nội)", n1:900, pA:75, errA:6, pB:80, errB:2, n2:2500, pX:25, fixX:500, errX:3, pY:24, errY:1, need3:1600, avail3:700, sCap:600, sP:33, vP:38, pen3:60, kQ:1000, kP:26, dep:25 },
+  { co:"Nhựa Bình Minh (TP.HCM)", n1:1200, pA:62, errA:5, pB:66, errB:1, n2:4500, pX:19, fixX:900, errX:5, pY:18.5, errY:1, need3:1800, avail3:500, sCap:800, sP:29, vP:34, pen3:50, kQ:1500, kP:22, dep:20 }
+];
+
+const XNK_V = [
+  { lc:"tín dụng chứng từ thanh toán ngay (At sight L/C)", net:"Tiền thực thu sau chi phí (Net proceeds)", cov:"110% trị giá hóa đơn CIF", loc:"Phụ phí cảng đích (Destination charges)", pretax:"Tổng giá vốn trước thuế NK", tol:"Biên độ dao động", pen:"chế tài phạt không có mức trần" },
+  { lc:"thư tín dụng trả ngay khi xuất trình chứng từ", net:"Doanh thu thuần sau chi phí (Net revenue)", cov:"mức bảo hiểm cộng thêm 10% lãi dự kiến", loc:"Local charges (THC, D/O, CIC)", pretax:"Landed cost trước thuế nhập khẩu", tol:"Dung sai số lượng (Tolerance)", pen:"mức phạt vi phạm không giới hạn (Uncapped penalty)" },
+  { lc:"Irrevocable L/C at sight", net:"Số tiền ròng thu về sau phí", cov:"Insured value = 110% CIF", loc:"Phí bốc dỡ & chứng từ tại cảng đến", pretax:"Tổng chi phí nhập khẩu chưa gồm thuế", tol:"Quyền tăng giảm sản lượng đơn phương", pen:"tiền phạt chậm giao không giới hạn trần" },
+  { lc:"L/C không hủy ngang thanh toán ngay", net:"Khoản thu ròng dự kiến", cov:"110% tổng trị giá CIF", loc:"Chi phí địa phương tại cảng Việt Nam", pretax:"Giá về kho trước thuế NK & VAT", tol:"Biên độ cho phép", pen:"chế tài phạt tích lũy không trần" },
+  { lc:"thanh toán ngay khi xuất trình bộ chứng từ L/C", net:"Giá trị thực thu ròng", cov:"giá trị bảo hiểm 110% điều kiện CIF", loc:"Phụ phí giải phóng hàng tại cảng đích", pretax:"Tổng chi phí trước thuế", tol:"Mức dung sai theo quyền chọn bên mua", pen:"phạt vi phạm hợp đồng without limitation" }
+];
+const CCU_V = [
+  { atp:"Tồn kho khả dụng (ATP)", erp:"Tồn sổ sách hệ thống", quar:"hàng phong tỏa chờ QC (Quarantine)", air:"đường bay khẩn (Air expedite)", dair:"Cước chênh lệch (Premium freight)", bak:"Nguồn cung thứ cấp (Secondary supplier)", dcost:"Khoản đội giá (Incremental cost)" },
+  { atp:"Hàng sẵn sàng xuất cho sản xuất", erp:"Số liệu tồn kho trên ERP", quar:"lô hàng bị giữ lại chờ kiểm định (Blocked stock)", air:"chuyển đổi phương thức Sea → Air (Modal shift)", dair:"Chi phí cước đội thêm", bak:"Nhà cung cấp thay thế khẩn cấp (Backup supplier)", dcost:"Chi phí mua chênh lệch so với chuẩn" },
+  { atp:"Tồn kho thực tế đạt chuẩn (Usable stock)", erp:"Tồn kho ghi nhận trên phần mềm", quar:"hàng đang cách ly kiểm định (On-hold stock)", air:"vận tải hàng không khẩn cấp", dair:"Phần cước vận chuyển tăng thêm", bak:"NCC dự phòng quốc tế", dcost:"Phần chi phí vượt ngân sách chuẩn" },
+  { atp:"Lượng tồn đạt tiêu chuẩn xuất kho", erp:"Tồn kho kế toán hệ thống", quar:"vật tư đang phong tỏa chưa đạt QC", air:"phương án gửi bay cứu tiến độ", dair:"Chi phí vận tải khẩn phát sinh", bak:"Nguồn cung ứng dự phòng", dcost:"Khoản chênh lệch giá mua khẩn" },
+  { atp:"Tồn kho khả dụng đầu kỳ", erp:"Tồn kho tổng hợp ERP", quar:"hàng cách ly không được cấp phát", air:"vận chuyển đường hàng không", dair:"Chênh lệch cước Air so với Sea", bak:"Đối tác cung ứng dự phòng", dcost:"Chi phí tăng thêm so với giá chuẩn" }
+];
+const TM_V = [
+  { err:"tỷ lệ phế phẩm ước tính", fix:"phí kiểm tra trọn gói", dep:"ứng trước" },
+  { err:"Expected defect rate", fix:"chi phí giám định cố định cả đơn (Fixed lot fee)", dep:"đặt cọc (Down payment)" },
+  { err:"tỷ lệ hàng không đạt chuẩn kỳ vọng", fix:"phí kiểm định cố định theo lô", dep:"thanh toán trước (Advance payment)" },
+  { err:"tỷ lệ hàng lỗi đầu vào (Scrap rate)", fix:"chi phí IQC trọn gói cho lô hàng", dep:"ký quỹ đơn hàng" },
+  { err:"tỷ lệ sản phẩm lỗi dự kiến", fix:"phí kiểm định cố định/lô", dep:"tiền đặt cọc hợp đồng" }
 ];
 
 function buildXNK(s, num) {
+  const v = XNK_V[(num - 1) % 5];
   const netA = s.qA * s.pA - s.qA * s.loc - s.bankA;
   const netPerTon = +(netA / s.qA).toFixed(2);
   const k = 1.1 * (s.rM / 100);
@@ -159,45 +182,49 @@ function buildXNK(s, num) {
 
   return `
   <div class="card"><div class="q-head"><h2>CÂU 1 (Đề ${num}). LỰA CHỌN ĐƠN HÀNG XUẤT KHẨU</h2><span class="badge">3,0 điểm</span></div>
-    <div class="prompt-box">Công ty ${s.co} nhận đơn hàng xuất khẩu <strong>${s.qA} tấn ${s.prod}</strong> với đơn giá <strong>${fmt(s.pA)} USD/tấn FOB Cát Lái</strong>, thanh toán <span class="syn" title="= L/C trả ngay">tín dụng chứng từ thanh toán ngay (At sight L/C)</span>. Chi phí nội địa & thông quan <strong>${s.loc} USD/tấn</strong>; phí ngân hàng <strong>${fmt(s.bankA)} USD/lô</strong>.</div>
+    <div class="prompt-box"><strong>Tình huống giả định:</strong> Công ty ${s.co} hiện có sẵn <strong>${s.qA + 20} tấn ${s.prod}</strong> đạt độ ẩm 5,4% tại kho (kho bảo đảm chất lượng tối đa trong 40 ngày kể từ 05/01/2027). Trong ngày, công ty nhận được đề nghị từ đối tác Nhật Bản (Phương án A): mua <strong>${s.qA} tấn</strong> với đơn giá <strong>${fmt(s.pA)} USD/tấn FOB Cát Lái (Incoterms 2020)</strong>, độ ẩm tối đa 5,5% (không cần xử lý lại), thanh toán bằng <span class="syn" title="= L/C trả ngay">${v.lc}</span>.<br>
+    <em>Chi phí logistics & ngân hàng:</em> Chi phí vận chuyển nội địa, đóng hàng và thông quan xuất khẩu là <strong>${s.loc} USD/tấn</strong>; phí ngân hàng xử lý bộ chứng từ cho phương án A là <strong>${fmt(s.bankA)} USD/lô</strong>. Hạn lên tàu (Latest shipment date) là 28/01/2027; lịch tàu dự kiến (ETD) 26/01/2027. Tỷ giá giả định 25.500 VND/USD. (Chưa xét giá vốn và chi phí khác).</div>
     <div class="ans-grid">
-      <div class="field" id="f_x_netA"><label>1.1a. <span class="syn" title="= Thu ròng dự kiến">Tiền thực thu sau chi phí (Net proceeds)</span> (USD):</label><input type="number" step="0.01" id="x_netA"><div class="fb" id="fb_x_netA"></div></div>
-      <div class="field" id="f_x_perT"><label>1.1b. Thu ròng trên mỗi tấn hàng (USD/tấn):</label><input type="number" step="0.01" id="x_perT"><div class="fb" id="fb_x_perT"></div></div>
+      <div class="field" id="f_x_netA"><label>1.1a. Tính <span class="syn" title="= Thu ròng dự kiến">${v.net}</span> của Phương án A (USD):</label><input type="number" step="0.01" id="x_netA"><div class="fb" id="fb_x_netA"></div></div>
+      <div class="field" id="f_x_perT"><label>1.1b. Tính thu ròng bình quân trên mỗi tấn hàng (USD/tấn):</label><input type="number" step="0.01" id="x_perT"><div class="fb" id="fb_x_perT"></div></div>
     </div>
-    <div class="sol-box" id="sol1"><strong>Lời giải:</strong> Thu ròng = ${s.qA}×${fmt(s.pA)} − ${s.qA}×${s.loc} − ${fmt(s.bankA)} = <strong>${fmt(netA)} USD</strong> → Thu ròng/tấn = <strong>${fmt(netPerTon)} USD/tấn</strong>.</div>
+    <div class="sol-box" id="sol1"><strong>Lời giải:</strong> Thu ròng = ${s.qA}×${fmt(s.pA)} − ${s.qA}×${s.loc} − ${fmt(s.bankA)} = <strong>${fmt(netA)} USD</strong> → Thu ròng/tấn = <strong>${fmt(netPerTon)} USD/tấn</strong>. (Lưu ý: còn tồn 20 tấn & rủi ro sai biệt chứng từ L/C).</div>
   </div>
-  <div class="card"><div class="q-head"><h2>CÂU 2 (Đề ${num}). SO SÁNH BÁO GIÁ NHẬP KHẨU (FOB vs CIF)</h2><span class="badge">3,5 điểm</span></div>
-    <div class="prompt-box">• <strong>NCC M:</strong> <strong>${fmt(s.fobM)} USD FOB</strong>, cước biển <strong>${fmt(s.fM)} USD</strong>, bảo hiểm <strong>${s.rM}%</strong> trên <span class="syn" title="= 110% CIF">110% trị giá hóa đơn CIF</span>.<br>• <strong>NCC N:</strong> <strong>${fmt(s.cifN)} USD CIF Cát Lái</strong>.<br>• <span class="syn" title="= Phí địa phương">Phụ phí cảng đích (Destination charges)</span> tại VN là <strong>${fmt(s.locM)} USD</strong> (chưa gồm trong cả 2 báo giá).</div>
+  <div class="card"><div class="q-head"><h2>CÂU 2 (Đề ${num}). SO SÁNH BÁO GIÁ NHẬP KHẨU THIẾT BỊ</h2><span class="badge">3,5 điểm</span></div>
+    <div class="prompt-box"><strong>Tình huống giả định:</strong> Doanh nghiệp nhập khẩu dây chuyền sản xuất tự động từ cảng Thanh Đảo (Trung Quốc) về cảng Cát Lái (TP.HCM) và nhận được hai báo giá cạnh tranh:<br>
+    • <strong>Nhà cung cấp M:</strong> Báo giá <strong>${fmt(s.fobM)} USD FOB Qingdao (Incoterms 2020)</strong>; cước vận tải biển quốc tế <strong>${fmt(s.fM)} USD</strong>; phí bảo hiểm hàng hóa mức <strong>${s.rM}%</strong> tính trên <span class="syn" title="= 110% CIF">${v.cov}</span>. Lịch tàu dự kiến lên tàu 12/02, đến Cát Lái 21/02/2027.<br>
+    • <strong>Nhà cung cấp N:</strong> Báo giá <strong>${fmt(s.cifN)} USD CIF Cát Lái (Incoterms 2020)</strong>, bảo hiểm tối thiểu ICC(C) theo CIF. Lịch tàu dự kiến đến Cát Lái 24/02/2027.<br>
+    • <em>Thông tin bổ sung:</em> <span class="syn" title="= Phí địa phương">${v.loc}</span> tại Việt Nam là <strong>${fmt(s.locM)} USD</strong> (chưa bao gồm trong cả hai báo giá). Thông quan, kéo hàng và lắp đặt mất 6 ngày kể từ ngày tàu đến; nhà máy yêu cầu chạy thử chậm nhất 28/02/2027.</div>
     <div class="ans-grid">
-      <div class="field" id="f_x_I"><label>2.1a. Giải phương trình phí bảo hiểm I của M (USD):</label><input type="number" step="0.01" id="x_I"><div class="fb" id="fb_x_I"></div></div>
-      <div class="field" id="f_x_totM"><label>2.1b. <span class="syn" title="= Tổng chi phí trước thuế">Tổng giá vốn trước thuế NK</span> của M (USD):</label><input type="number" step="0.01" id="x_totM"><div class="fb" id="fb_x_totM"></div></div>
+      <div class="field" id="f_x_I"><label>2.1a. Lập & giải phương trình phí bảo hiểm I của M (USD):</label><input type="number" step="0.01" id="x_I"><div class="fb" id="fb_x_I"></div></div>
+      <div class="field" id="f_x_totM"><label>2.1b. Tính <span class="syn" title="= Tổng chi phí trước thuế">${v.pretax}</span> của M (USD):</label><input type="number" step="0.01" id="x_totM"><div class="fb" id="fb_x_totM"></div></div>
       <div class="field" id="f_x_diff"><label>2.1c. M thấp hơn N bao nhiêu USD (Tổng N − Tổng M)?</label><input type="number" step="0.01" id="x_diff"><div class="fb" id="fb_x_diff"></div></div>
     </div>
-    <div class="sol-box" id="sol2"><strong>Lời giải:</strong> I = ${s.rM/100}×1,10×(${fmt(s.fobM+s.fM)} + I) → I = <strong>${fmt(I)} USD</strong>. Tổng M = ${fmt(s.fobM+s.fM+I)} + ${fmt(s.locM)} = <strong>${fmt(totM)} USD</strong>. Tổng N = <strong>${fmt(totN)} USD</strong> → M rẻ hơn <strong>${fmt(diffMN)} USD</strong>.</div>
+    <div class="sol-box" id="sol2"><strong>Lời giải:</strong> I = ${s.rM/100}×1,10×(${fmt(s.fobM+s.fM)} + I) → I = <strong>${fmt(I)} USD</strong>. Tổng M = ${fmt(s.fobM+s.fM+I)} + ${fmt(s.locM)} = <strong>${fmt(totM)} USD</strong>. Tổng N = <strong>${fmt(totN)} USD</strong> → M rẻ hơn <strong>${fmt(diffMN)} USD</strong> (và về 21/02 + 6 ngày = 27/02, kịp hạn chạy thử 28/02).</div>
   </div>
-  <div class="card"><div class="q-head"><h2>CÂU 3 (Đề ${num}). RÀ SOÁT LỖ HỔNG HỢP ĐỒNG XUẤT KHẨU</h2><span class="badge">3,5 điểm</span></div>
-    <div class="prompt-box">Hợp đồng bán <strong>${fmt(s.cartons)} thùng</strong> (năng lực tối đa đúng ${fmt(s.cartons)} thùng đạt chuẩn), đơn giá <strong>${s.pCart} USD/thùng</strong>. Khách bổ sung: <span class="syn" title="= Dung sai ±%">Biên độ dao động ±${s.tol}% theo quyền chọn bên mua</span> và <span class="syn" title="= Phạt không giới hạn">chế tài phạt ${s.pen}% tổng giá trị HĐ/ngày không có mức trần</span>.</div>
+  <div class="card"><div class="q-head"><h2>CÂU 3 (Đề ${num}). RÀ SOÁT VÀ SỬA HỢP ĐỒNG XUẤT KHẨU</h2><span class="badge">3,5 điểm</span></div>
+    <div class="prompt-box"><strong>Tình huống giả định:</strong> Doanh nghiệp thỏa thuận xuất khẩu <strong>${fmt(s.cartons)} thùng</strong> hàng (10 kg/thùng), đơn giá <strong>${s.pCart} USD/thùng</strong>, điều kiện CIF ${s.port} – Incoterms 2020, hạn sử dụng còn ít nhất 12 tháng khi đến cảng đích. Hiện tại nhà máy chỉ có đúng <strong>${fmt(s.cartons)} thùng đạt chuẩn</strong> (500 thùng tồn khác chỉ còn hạn 9 tháng khi đến).<br>
+    Tuy nhiên, dự thảo hợp đồng do khách gửi bổ sung các điều khoản bất lợi: <em>“Quantity: ${fmt(s.cartons)} cartons <span class="syn" title="= Dung sai ±%">${v.tol} ±${s.tol}%</span> at buyer’s option”</em>; <em>“Quality: Good quality, acceptable to the buyer”</em>; <em>“Payment: Balance payable after buyer’s quality approval”</em>; <em>“Insurance: as usual”</em>; <em>“Penalty: <span class="syn" title="= Phạt không giới hạn">${v.pen} (${s.pen}% giá trị HĐ/ngày)</span>”</em>; <em>“Disputes: To be agreed later”</em>.</div>
     <div class="ans-grid">
-      <div class="field" id="f_x_extra"><label>3.1a. Nếu khách tăng tối đa +${s.tol}%, số thùng VƯỢT năng lực là:</label><input type="number" id="x_extra"><div class="fb" id="fb_x_extra"></div></div>
-      <div class="field" id="f_x_penDay"><label>3.1b. Số tiền phạt mỗi ngày chậm giao theo dự thảo (USD/ngày):</label><input type="number" step="0.01" id="x_penDay"><div class="fb" id="fb_x_penDay"></div></div>
+      <div class="field" id="f_x_extra"><label>3.1a. Nếu khách thực hiện quyền tăng tối đa +${s.tol}%, số thùng VƯỢT năng lực đạt chuẩn là:</label><input type="number" id="x_extra"><div class="fb" id="fb_x_extra"></div></div>
+      <div class="field" id="f_x_penDay"><label>3.1b. Tính số tiền phạt mỗi ngày chậm giao theo dự thảo (USD/ngày):</label><input type="number" step="0.01" id="x_penDay"><div class="fb" id="fb_x_penDay"></div></div>
     </div>
-    <div class="sol-box" id="sol3"><strong>Lời giải:</strong> Vượt năng lực = ${fmt(s.cartons)}×${s.tol}% = <strong>${fmt(extraCart)} thùng</strong>. Phạt/ngày = (${fmt(s.cartons)}×${s.pCart})×${s.pen}% = <strong>${fmt(penDay)} USD/ngày</strong> (bất lợi nghiêm trọng, cần sửa ~0,1%/ngày trên phần vi phạm, trần 5%–8%).</div>
+    <div class="sol-box" id="sol3"><strong>Lời giải:</strong> Vượt năng lực = ${fmt(s.cartons)}×${s.tol}% = <strong>${fmt(extraCart)} thùng</strong>. Phạt/ngày = (${fmt(s.cartons)}×${s.pCart})×${s.pen}% = <strong>${fmt(penDay)} USD/ngày</strong> (quá cao & không trần, cần sửa ~0,1%/ngày trên phần vi phạm do lỗi bán, tối đa 5%–8%).</div>
   </div>`;
 }
 
 function buildCCU(s, num) {
+  const v = CCU_V[(num - 1) % 5];
   const need = s.tot - s.later - s.inv;
   const cost1 = Math.round(s.capQ * s.pQ + s.rQty * s.pR);
   const avail2 = s.erp - s.quar;
   const short2 = Math.max(0, (s.d1 + s.d2 + s.d3) - avail2);
   const deltaAir = short2 * (s.airC - s.seaC);
-  // Q3: Week 1 has s1, demand aD+bD
   const wDem = s.aD + s.bD;
   const rem1 = s.s1 - wDem;
   const shortA_no = (s.aD - rem1) + s.aD;
   const shortB_no = s.bD + s.bD;
   const pen0 = shortA_no * s.aP + shortB_no * s.bP;
-  // With backup bakQ in week 2: avail w2 = rem1 + bakQ -> rem2 = rem1 + bakQ - wDem
   const rem2 = rem1 + s.bakQ - wDem;
   const pen1 = Math.max(0, s.aD - rem2) * s.aP + s.bD * s.bP;
   const dCost = s.bakQ * (s.pBak - s.pStd);
@@ -216,35 +243,39 @@ function buildCCU(s, num) {
   };
 
   return `
-  <div class="card"><div class="q-head"><h2>CÂU 1 (Đề ${num}). LỰA CHỌN NCC & CHI PHÍ THỰC</h2><span class="badge">2,5 điểm</span></div>
-    <div class="prompt-box">Công ty ${s.co} có đơn hàng <strong>${fmt(s.tot)} áo</strong> (1 m/áo), khách cho giao đợt sau <strong>${fmt(s.later)} áo</strong>. <span class="syn" title="= Tồn kho đạt chuẩn">Tồn kho khả dụng (ATP)</span>: <strong>${fmt(s.inv)} m</strong>. Sau khi loại NCC A trễ hạn, công ty chọn đặt <strong>NCC Q = ${fmt(s.capQ)} m</strong> (tổng giá <strong>${s.pQ} USD/m</strong>, lỗi ${s.errQ}%) và <strong>NCC R = ${fmt(s.rQty)} m</strong> (tổng giá <strong>${s.pR} USD/m</strong>, lỗi ${s.errR}%).</div>
+  <div class="card"><div class="q-head"><h2>CÂU 1 (Đề ${num}). LỰA CHỌN NHÀ CUNG CẤP & CHI PHÍ THỰC</h2><span class="badge">2,5 điểm</span></div>
+    <div class="prompt-box"><strong>Tình huống giả định:</strong> Công ty ${s.co} cần nguyên liệu vải để sản xuất đơn hàng xuất khẩu gồm <strong>${fmt(s.tot)} áo</strong> (định mức 1 mét vải/áo), trong đó <strong>${fmt(s.later)} áo</strong> được khách hàng đồng ý cho giao đợt sau. Hạn đưa nguyên liệu vào dây chuyền là ngày 18/04/2027 (ngày ra quyết định 30/03/2027). <span class="syn" title="= Tồn kho đạt chuẩn">${v.atp}</span> tại kho hiện có <strong>${fmt(s.inv)} mét</strong>. Giá phạt dừng chuyền là 10.000 USD/ngày.<br>
+    Sau khi rà soát thời hạn giao (loại NCC A từ Trung Quốc do giao 20–26 ngày bị trễ hạn 18/04), doanh nghiệp quyết định phối hợp đặt <strong>NCC Q = ${fmt(s.capQ)} mét</strong> (tổng đơn giá về kho gồm logistics là <strong>${s.pQ} USD/m</strong>, tỷ lệ lỗi dự kiến ${s.errQ}%) và <strong>NCC R = ${fmt(s.rQty)} mét</strong> (đơn giá trọn gói đến kho <strong>${s.pR} USD/m</strong>, tỷ lệ lỗi dự kiến ${s.errR}%). Lưu ý: tỷ lệ lỗi là giá trị kỳ vọng, không bảo đảm chắc chắn số thực nhận.</div>
     <div class="ans-grid">
-      <div class="field" id="f_c_need"><label>1.1. Số mét vải đạt chuẩn cần mua thêm (m):</label><input type="number" id="c_need"><div class="fb" id="fb_c_need"></div></div>
-      <div class="field" id="f_c_cost1"><label>1.2. Tổng chi phí mua + logistics của phương án Q + R (USD):</label><input type="number" id="c_cost1"><div class="fb" id="fb_c_cost1"></div></div>
+      <div class="field" id="f_c_need"><label>1.1. Xác định số mét vải đạt chuẩn cần mua thêm (m):</label><input type="number" id="c_need"><div class="fb" id="fb_c_need"></div></div>
+      <div class="field" id="f_c_cost1"><label>1.2. Tính tổng chi phí mua + logistics của phương án Q + R (USD):</label><input type="number" id="c_cost1"><div class="fb" id="fb_c_cost1"></div></div>
     </div>
-    <div class="sol-box" id="sol1"><strong>Lời giải:</strong> Nhu cầu mua = (${fmt(s.tot)}−${fmt(s.later)})−${fmt(s.inv)} = <strong>${fmt(need)} m</strong>. Tổng chi phí = <strong>${fmt(cost1)} USD</strong>.</div>
+    <div class="sol-box" id="sol1"><strong>Lời giải:</strong> Nhu cầu mua = (${fmt(s.tot)}−${fmt(s.later)})−${fmt(s.inv)} = <strong>${fmt(need)} m</strong>. Tổng chi phí = ${fmt(s.capQ)}×${s.pQ} + ${fmt(s.rQty)}×${s.pR} = <strong>${fmt(cost1)} USD</strong>.</div>
   </div>
-  <div class="card"><div class="q-head"><h2>CÂU 2 (Đề ${num}). TỒN KHO KHẢ DỤNG & TÁCH LÔ AIR/SEA</h2><span class="badge">3,5 điểm</span></div>
-    <div class="prompt-box"><span class="syn" title="= Tồn kho ERP">Tồn sổ sách hệ thống</span>: <strong>${fmt(s.erp)} bộ</strong>, trong đó <strong>${fmt(s.quar)} bộ</strong> là <span class="syn" title="= Hàng cách ly kiểm định">hàng phong tỏa chờ QC</span>. Nhu cầu 3 mốc: <strong>${s.d1}</strong>, <strong>${s.d2}</strong> và <strong>${s.d3} bộ</strong> (hàng biển về trễ mốc 3). Chuyển đúng lượng thiếu sang <span class="syn" title="= Vận tải hàng không">đường bay khẩn (Air)</span> cước <strong>${s.airC} USD/bộ</strong> (so với cước biển <strong>${s.seaC} USD/bộ</strong>).</div>
+  <div class="card"><div class="q-head"><h2>CÂU 2 (Đề ${num}). TỒN KHO KHẢ DỤNG & VẬN TẢI KHẨN CẤP</h2><span class="badge">3,5 điểm</span></div>
+    <div class="prompt-box"><strong>Tình huống giả định:</strong> Nhà phân phối linh kiện vào sáng ngày 01/06/2027 ghi nhận <span class="syn" title="= Tồn kho ERP">${v.erp}</span> là <strong>${fmt(s.erp)} bộ</strong>, tuy nhiên trong đó có <strong>${fmt(s.quar)} bộ</strong> là <span class="syn" title="= Hàng cách ly kiểm định">${v.quar}</span> không được phép xuất kho. Nhu cầu giao hàng đã xác nhận tại 3 mốc: <strong>${s.d1} bộ (03/06)</strong>, <strong>${s.d2} bộ (06/06)</strong> và <strong>${s.d3} bộ (10/06)</strong>; phạt thiếu hàng 5.000 USD/ngày.<br>
+    Lô hàng 1.200 bộ nhập từ Đông Nam Á đi đường biển dự kiến cập cảng 08/06, mất thêm 3 ngày thông quan và kéo về kho (về kho 11/06 → trễ hạn 10/06). Doanh nghiệp được phép chuyển tối đa 700 bộ trong lô sang <span class="syn" title="= Vận tải hàng không">${v.air}</span> về kho ngày 05/06 với cước <strong>${s.airC} USD/bộ</strong> (so với cước đường biển <strong>${s.seaC} USD/bộ</strong>).</div>
     <div class="ans-grid">
-      <div class="field" id="f_c_avail"><label>2.1a. Tồn kho khả dụng thực tế (bộ):</label><input type="number" id="c_avail"><div class="fb" id="fb_c_avail"></div></div>
-      <div class="field" id="f_c_short"><label>2.1b. Số bộ THIẾU tại mốc 3 nếu không can thiệp:</label><input type="number" id="c_short"><div class="fb" id="fb_c_short"></div></div>
-      <div class="field" id="f_c_dair"><label>2.2. <span class="syn" title="= Chi phí cước tăng thêm">Cước chênh lệch (Premium freight)</span> khi tách lô Air (USD):</label><input type="number" id="c_dair"><div class="fb" id="fb_c_dair"></div></div>
+      <div class="field" id="f_c_avail"><label>2.1a. Xác định tồn kho khả dụng thực tế ngày 01/06 (bộ):</label><input type="number" id="c_avail"><div class="fb" id="fb_c_avail"></div></div>
+      <div class="field" id="f_c_short"><label>2.1b. Số bộ THIẾU tại mốc 10/06 nếu không can thiệp:</label><input type="number" id="c_short"><div class="fb" id="fb_c_short"></div></div>
+      <div class="field" id="f_c_dair"><label>2.2. Tính <span class="syn" title="= Chi phí cước tăng thêm">${v.dair}</span> khi tách đúng lượng thiếu sang Air (USD):</label><input type="number" id="c_dair"><div class="fb" id="fb_c_dair"></div></div>
     </div>
     <div class="sol-box" id="sol2"><strong>Lời giải:</strong> Khả dụng = <strong>${fmt(avail2)} bộ</strong> → Thiếu mốc 3 = <strong>${fmt(short2)} bộ</strong> → ΔCước Air = ${fmt(short2)}×(${s.airC}−${s.seaC}) = <strong>${fmt(deltaAir)} USD</strong>.</div>
   </div>
-  <div class="card"><div class="q-head"><h2>CÂU 3 (Đề ${num}). ĐỨT GÃY CCU & MUA NGUỒN DỰ PHÒNG</h2><span class="badge">4,0 điểm</span></div>
-    <div class="prompt-box">Tồn đầu tuần 1: <strong>${fmt(s.s1)} chip</strong>. Nhu cầu mỗi tuần (3 tuần): Khách A <strong>${fmt(s.aD)} bộ</strong> (phạt <strong>${s.aP} USD</strong>), Khách B <strong>${fmt(s.bD)} bộ</strong> (phạt <strong>${s.bP} USD</strong>). <span class="syn" title="= NCC dự phòng">Nguồn cung thứ cấp</span> giao <strong>${fmt(s.bakQ)} chip đầu tuần 2</strong>, giá <strong>${s.pBak} USD</strong> (giá chuẩn <strong>${s.pStd} USD</strong>).</div>
+  <div class="card"><div class="q-head"><h2>CÂU 3 (Đề ${num}). ĐỨT GÃY CHUỖI CUNG ỨNG ĐA QUỐC GIA</h2><span class="badge">4,0 điểm</span></div>
+    <div class="prompt-box"><strong>Tình huống giả định:</strong> Doanh nghiệp điện tử lắp ráp <strong>${fmt(wDem)} bộ điều khiển/tuần</strong> (mỗi bộ cần 1 chip X và 1 vỏ nhựa Y; vỏ nhựa Y đã đủ dùng 3 tuần đầu). Tồn kho đầu tuần 1 có <strong>${fmt(s.s1)} chip X</strong>. Lịch giao hàng 3 tuần đầu: Khách hàng A cần <strong>${fmt(s.aD)} bộ/tuần</strong> (phạt thiếu <strong>${s.aP} USD/bộ</strong>), Khách hàng B cần <strong>${fmt(s.bD)} bộ/tuần</strong> (phạt thiếu <strong>${s.bP} USD/bộ</strong>); phạt tính một lần cho mỗi sản phẩm thiếu theo tuần, không được giao sớm.<br>
+    NCC chính báo hoãn giao đến đầu tuần 4. <span class="syn" title="= NCC dự phòng">${v.bak}</span> tại Singapore có thể giao <strong>${fmt(s.bakQ)} chip vào đầu tuần 2</strong> với giá <strong>${s.pBak} USD/chip</strong> (giá chuẩn <strong>${s.pStd} USD/chip</strong>), yêu cầu đặt cọc 100% ngay. Ngoài ra, một email nội bộ đề xuất dùng chip Z thay thế nhưng phòng kỹ thuật chưa phê duyệt (không tính là nguồn hợp lệ).</div>
     <div class="ans-grid">
-      <div class="field" id="f_c_pen0"><label>3.1. Tổng tiền phạt 3 tuần nếu KHÔNG mua dự phòng (USD):</label><input type="number" id="c_pen0"><div class="fb" id="fb_c_pen0"></div></div>
-      <div class="field" id="f_c_dcost"><label>3.2a. <span class="syn" title="= Chi phí tăng thêm">Khoản đội giá (Incremental cost)</span> (USD):</label><input type="number" id="c_dcost"><div class="fb" id="fb_c_dcost"></div></div>
-      <div class="field" id="f_c_net"><label>3.2b. Lợi ích ròng (Phạt tránh − ΔChi phí) (USD):</label><input type="number" id="c_net"><div class="fb" id="fb_c_net"></div></div>
+      <div class="field" id="f_c_pen0"><label>3.1. Tổng tiền phạt 3 tuần nếu KHÔNG mua dự phòng (ưu tiên A) (USD):</label><input type="number" id="c_pen0"><div class="fb" id="fb_c_pen0"></div></div>
+      <div class="field" id="f_c_dcost"><label>3.2a. Tính <span class="syn" title="= Chi phí tăng thêm">${v.dcost}</span> khi mua ${fmt(s.bakQ)} chip (USD):</label><input type="number" id="c_dcost"><div class="fb" id="fb_c_dcost"></div></div>
+      <div class="field" id="f_c_net"><label>3.2b. Tính Lợi ích ròng (Phạt tránh được − ΔChi phí) (USD):</label><input type="number" id="c_net"><div class="fb" id="fb_c_net"></div></div>
     </div>
-    <div class="sol-box" id="sol3"><strong>Lời giải:</strong> Không mua phạt = <strong>${fmt(pen0)} USD</strong>. Có mua phạt còn ${fmt(pen1)} USD (tránh ${fmt(saved)} USD). ΔChi phí = <strong>${fmt(dCost)} USD</strong> → Lợi ích ròng = <strong>+${fmt(net)} USD</strong> (Nên mua!).</div>
+    <div class="sol-box" id="sol3"><strong>Lời giải:</strong> Không mua phạt = <strong>${fmt(pen0)} USD</strong>. Có mua phạt còn ${fmt(pen1)} USD (tránh ${fmt(saved)} USD). ΔChi phí = <strong>${fmt(dCost)} USD</strong> → Lợi ích ròng = <strong>+${fmt(net)} USD</strong> (Nên mua, nhớ kiểm tra dòng tiền cọc 100% = ${fmt(s.bakQ*s.pBak)} USD).</div>
   </div>`;
 }
 
 function buildTM(s, num) {
+  const v = TM_V[(num - 1) % 5];
   const qA = Math.ceil(s.n1 / (1 - s.errA / 100));
   const cA = Math.round(qA * s.pA);
   const qB = Math.ceil(s.n1 / (1 - s.errB / 100));
@@ -270,31 +301,37 @@ function buildTM(s, num) {
   };
 
   return `
-  <div class="card"><div class="q-head"><h2>CÂU 1 (Đề ${num}). TÍNH LƯỢNG ĐẶT TỐI THIỂU BÙ TỶ LỆ LỖI</h2><span class="badge">3,5 điểm</span></div>
-    <div class="prompt-box">Công ty ${s.co} cần <strong>${fmt(s.n1)} bộ đạt chuẩn</strong>.<br>• <strong>NCC A:</strong> tổng đơn giá về kho <strong>${s.pA} USD/bộ</strong>, <span class="syn" title="= Tỷ lệ lỗi dự kiến">tỷ lệ phế phẩm ước tính</span> <strong>${s.errA}%</strong>.<br>• <strong>NCC B:</strong> tổng đơn giá về kho <strong>${s.pB} USD/bộ</strong>, tỷ lệ phế phẩm ước tính <strong>${s.errB}%</strong>.</div>
+  <div class="card"><div class="q-head"><h2>CÂU 1 (Đề ${num}). LỰA CHỌN NHÀ CUNG CẤP CÓ TỶ LỆ LỖI</h2><span class="badge">3,5 điểm</span></div>
+    <div class="prompt-box"><strong>Tình huống giả định:</strong> Công ty ${s.co} cần <strong>${fmt(s.n1)} bộ linh kiện đạt chuẩn</strong> để lắp ráp trước ngày 25/04/2027 (không có tồn kho; chậm vật tư gây thiệt hại 2.500 USD/ngày dừng chuyền). Hai nhà cung cấp phản hồi (giá tính theo lượng đặt, không hoàn tiền hàng lỗi trong đợt này):<br>
+    • <strong>NCC A (Thái Lan):</strong> Tổng chi phí mua + logistics/thuế về kho là <strong>${s.pA} USD/bộ</strong>, <span class="syn" title="= Tỷ lệ lỗi dự kiến">${v.err}</span> <strong>${s.errA}%</strong>, về kho sau 17–23 ngày.<br>
+    • <strong>NCC B (Việt Nam):</strong> Tổng chi phí mua + vận chuyển/kiểm tra về kho là <strong>${s.pB} USD/bộ</strong>, ${v.err} <strong>${s.errB}%</strong>, về kho sau 11 ngày.<br>
+    <em>Lưu ý:</em> Số lượng đạt chuẩn tính theo giá trị kỳ vọng dựa trên tỷ lệ lỗi, không phải cam kết chắc chắn số thực nhận.</div>
     <div class="ans-grid">
-      <div class="field" id="f_t_qA"><label>1.1a. Lượng đặt tối thiểu Q tại NCC A (làm tròn lên):</label><input type="number" id="t_qA"><div class="fb" id="fb_t_qA"></div></div>
-      <div class="field" id="f_t_cA"><label>1.1b. Tổng chi phí về kho tại NCC A (USD):</label><input type="number" id="t_cA"><div class="fb" id="fb_t_cA"></div></div>
-      <div class="field" id="f_t_qB"><label>1.1c. Lượng đặt tối thiểu Q tại NCC B (làm tròn lên):</label><input type="number" id="t_qB"><div class="fb" id="fb_t_qB"></div></div>
+      <div class="field" id="f_t_qA"><label>1.1a. Tính lượng đặt tối thiểu Q tại NCC A (làm tròn lên):</label><input type="number" id="t_qA"><div class="fb" id="fb_t_qA"></div></div>
+      <div class="field" id="f_t_cA"><label>1.1b. Tính tổng chi phí về kho tại NCC A (USD):</label><input type="number" id="t_cA"><div class="fb" id="fb_t_cA"></div></div>
+      <div class="field" id="f_t_qB"><label>1.1c. Tính lượng đặt tối thiểu Q tại NCC B (làm tròn lên):</label><input type="number" id="t_qB"><div class="fb" id="fb_t_qB"></div></div>
     </div>
-    <div class="sol-box" id="sol1"><strong>Lời giải:</strong> Q = ceil[N/(1−lỗi)]. A: Q = <strong>${fmt(qA)} bộ</strong>, CP = <strong>${fmt(cA)} USD</strong>. B: Q = <strong>${fmt(qB)} bộ</strong>, CP = <strong>${fmt(cB)} USD</strong>.</div>
+    <div class="sol-box" id="sol1"><strong>Lời giải:</strong> Q = làm tròn lên [N/(1−lỗi)]. A: Q = <strong>${fmt(qA)} bộ</strong>, CP = <strong>${fmt(cA)} USD</strong>. B: Q = <strong>${fmt(qB)} bộ</strong>, CP = <strong>${fmt(cB)} USD</strong>.</div>
   </div>
-  <div class="card"><div class="q-head"><h2>CÂU 2 (Đề ${num}). ĐÁNH GIÁ BÁO GIÁ THEO TCO</h2><span class="badge">3,0 điểm</span></div>
-    <div class="prompt-box">Cần <strong>${fmt(s.n2)} tấm đạt chuẩn</strong>.<br>• <strong>NCC X:</strong> tổng giá+cước <strong>${s.pX} USD/tấm</strong>, <span class="syn" title="= Phí kiểm định cố định">phí kiểm tra trọn gói</span> <strong>${fmt(s.fixX)} USD/lô</strong>, lỗi <strong>${s.errX}%</strong>.<br>• <strong>NCC Y:</strong> trọn gói <strong>${s.pY} USD/tấm</strong>, lỗi <strong>${s.errY}%</strong>.</div>
+  <div class="card"><div class="q-head"><h2>CÂU 2 (Đề ${num}). ĐÁNH GIÁ BÁO GIÁ THEO TCO & KPI</h2><span class="badge">3,0 điểm</span></div>
+    <div class="prompt-box"><strong>Tình huống giả định:</strong> Nhà máy cần <strong>${fmt(s.n2)} tấm vật liệu đạt chuẩn</strong> tại kho chậm nhất ngày 26/05/2027. Hàng lỗi không được dùng và chỉ được bù sau 15 ngày (không kịp hạn). Hai báo giá nhận được:<br>
+    • <strong>NCC X:</strong> Tổng giá mua + cước vận chuyển là <strong>${s.pX} USD/tấm</strong>, cộng thêm <span class="syn" title="= Phí kiểm định cố định">${v.fix}</span> là <strong>${fmt(s.fixX)} USD/lô</strong>, ${v.err} <strong>${s.errX}%</strong>, về kho 24/05.<br>
+    • <strong>NCC Y:</strong> Đơn giá trọn gói (đã gồm cước và kiểm định) là <strong>${s.pY} USD/tấm</strong>, ${v.err} <strong>${s.errY}%</strong>, về kho 19/05.</div>
     <div class="ans-grid">
-      <div class="field" id="f_t_tcoX"><label>2.2a. Tổng chi phí TCO tối thiểu tại NCC X (USD):</label><input type="number" id="t_tcoX"><div class="fb" id="fb_t_tcoX"></div></div>
-      <div class="field" id="f_t_tcoY"><label>2.2b. Tổng chi phí TCO tối thiểu tại NCC Y (USD):</label><input type="number" id="t_tcoY"><div class="fb" id="fb_t_tcoY"></div></div>
+      <div class="field" id="f_t_tcoX"><label>2.2a. Tổng chi phí TCO tối thiểu để kỳ vọng đủ ${fmt(s.n2)} tấm tốt tại X (USD):</label><input type="number" id="t_tcoX"><div class="fb" id="fb_t_tcoX"></div></div>
+      <div class="field" id="f_t_tcoY"><label>2.2b. Tổng chi phí TCO tối thiểu để kỳ vọng đủ ${fmt(s.n2)} tấm tốt tại Y (USD):</label><input type="number" id="t_tcoY"><div class="fb" id="fb_t_tcoY"></div></div>
     </div>
-    <div class="sol-box" id="sol2"><strong>Lời giải:</strong> X: Q = ${fmt(qX)} → TCO = <strong>${fmt(tcoX)} USD</strong>. Y: Q = ${fmt(qY)} → TCO = <strong>${fmt(tcoY)} USD</strong> → Chọn Y!</div>
+    <div class="sol-box" id="sol2"><strong>Lời giải:</strong> X: Q = ${fmt(qX)} → TCO = ${fmt(qX)}×${s.pX} + ${fmt(s.fixX)} = <strong>${fmt(tcoX)} USD</strong>. Y: Q = ${fmt(qY)} → TCO = ${fmt(qY)}×${s.pY} = <strong>${fmt(tcoY)} USD</strong> → Chọn Y!</div>
   </div>
-  <div class="card"><div class="q-head"><h2>CÂU 3 (Đề ${num}). KHỦNG HOẢNG NCC & ĐÀM PHÁN CỌC</h2><span class="badge">3,5 điểm</span></div>
-    <div class="prompt-box">Cần <strong>${fmt(s.need3)} chip</strong>, tồn khả dụng <strong>${fmt(s.avail3)} chip</strong>. NCC chính K (${fmt(s.kQ)} chip, giá ${s.kP} USD, đã <span class="syn" title="= Đặt cọc">ứng trước</span> <strong>${s.dep}%</strong>) báo trễ hạn.<br>Mua khẩn kết hợp: <strong>NCC S</strong> (tối đa ${fmt(s.sCap)} chip, giá <strong>${s.sP} USD</strong>) và <strong>NCC V</strong> (giá <strong>${s.vP} USD</strong>). Phạt thiếu: ${s.pen3} USD/chiếc.</div>
+  <div class="card"><div class="q-head"><h2>CÂU 3 (Đề ${num}). KHỦNG HOẢNG NHÀ CUNG CẤP & ĐÀM PHÁN KHẨN CẤP</h2><span class="badge">3,5 điểm</span></div>
+    <div class="prompt-box"><strong>Tình huống giả định:</strong> Nhà máy cần <strong>${fmt(s.need3)} chip loại P đạt chuẩn</strong> trong tuần 09–15/08/2027 để giao thành phẩm ngày 16/08. Sáng 09/08 có <strong>${fmt(s.avail3)} chip khả dụng</strong> (ERP ghi cao hơn 180 chip do 180 chip đang cách ly chưa đạt kiểm tra). NCC chính K xác nhận giao <strong>${fmt(s.kQ)} chip</strong> giá <strong>${s.kP} USD/chip</strong>, đã <span class="syn" title="= Đặt cọc">${v.dep}</span> <strong>${s.dep}%</strong>, nhưng báo lùi đến 20/08 và chưa hoàn cọc.<br>
+    Hai nguồn dự phòng giao kịp hạn: <strong>NCC S (Malaysia)</strong> giao tối đa <strong>${fmt(s.sCap)} chip</strong>, giá <strong>${s.sP} USD/chip</strong>; <strong>NCC V (Việt Nam)</strong> giá <strong>${s.vP} USD/chip</strong>. Phạt thiếu thành phẩm <strong>${s.pen3} USD/chiếc</strong>. (Chip Q giá rẻ đang nghiên cứu chưa được kỹ thuật phê duyệt nên không tính là nguồn khả dụng).</div>
     <div class="ans-grid">
-      <div class="field" id="f_t_sh3"><label>3.1. Số chip thiếu hụt thực tế cần mua khẩn:</label><input type="number" id="t_sh3"><div class="fb" id="fb_t_sh3"></div></div>
-      <div class="field" id="f_t_buy3"><label>3.2. Tổng chi phí mua khẩn tối ưu S + V (USD):</label><input type="number" id="t_buy3"><div class="fb" id="fb_t_buy3"></div></div>
-      <div class="field" id="f_t_dep3"><label>3.3. Số tiền đặt cọc cần đàm phán hoàn/cấn trừ với K (USD):</label><input type="number" id="t_dep3"><div class="fb" id="fb_t_dep3"></div></div>
+      <div class="field" id="f_t_sh3"><label>3.1. Xác định số chip thiếu hụt thực tế cần mua khẩn:</label><input type="number" id="t_sh3"><div class="fb" id="fb_t_sh3"></div></div>
+      <div class="field" id="f_t_buy3"><label>3.2. Tính tổng chi phí phương án mua khẩn tối ưu S + V (USD):</label><input type="number" id="t_buy3"><div class="fb" id="fb_t_buy3"></div></div>
+      <div class="field" id="f_t_dep3"><label>3.3. Tính số tiền cọc cần đàm phán hoàn/cấn trừ với NCC K (USD):</label><input type="number" id="t_dep3"><div class="fb" id="fb_t_dep3"></div></div>
     </div>
-    <div class="sol-box" id="sol3"><strong>Lời giải:</strong> Thiếu = <strong>${fmt(short3)} chip</strong>. Mua S ${fmt(Math.min(short3,s.sCap))} + V ${fmt(vQty)} = <strong>${fmt(buy3)} USD</strong> (rẻ hơn phạt ${fmt(short3*s.pen3)} USD). Tiền cọc K = <strong>${fmt(dep3)} USD</strong>.</div>
+    <div class="sol-box" id="sol3"><strong>Lời giải:</strong> Thiếu = <strong>${fmt(short3)} chip</strong> (loại 180 chip cách ly & chip Q). Mua S ${fmt(Math.min(short3,s.sCap))} + V ${fmt(vQty)} = <strong>${fmt(buy3)} USD</strong> (thấp hơn mức phạt ${fmt(short3*s.pen3)} USD, lưu ý không phải lợi nhuận ròng). Tiền cọc K = ${fmt(s.kQ)}×${s.kP}×${s.dep}% = <strong>${fmt(dep3)} USD</strong>.</div>
   </div>`;
 }
 
