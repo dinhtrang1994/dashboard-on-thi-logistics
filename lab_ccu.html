@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Phòng Lab Thực Hành CCU (LOG312V1) — Đề Đổi Số & Từ Đồng Nghĩa</title>
+<title>Phòng Lab Thi Thử 15 Đề — Logistics (XNK • CCU • Thu Mua)</title>
 <style>
   :root {
     --navy: #0f2942; --blue: #1d4ed8; --teal: #0f766e; --amber: #b45309;
@@ -12,45 +12,58 @@
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body { font-family: 'Segoe UI', system-ui, sans-serif; background: var(--bg); color: var(--text); line-height: 1.55; }
-  header { background: linear-gradient(135deg, #0f2942, #0f766e); color: #fff; padding: 18px 24px; position: sticky; top: 0; z-index: 100; box-shadow: 0 4px 14px rgba(15,41,66,0.2); }
-  .hdr { max-width: 1100px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
-  header h1 { font-size: 1.3rem; }
-  header p { font-size: 0.84rem; color: #ccfbf1; }
-  .controls { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-  .timer { background: rgba(255,255,255,0.16); padding: 6px 14px; border-radius: 10px; font-weight: 700; font-size: 1.15rem; font-variant-numeric: tabular-nums; }
-  .btn { border: none; border-radius: 8px; padding: 8px 14px; font-size: 0.86rem; font-weight: 700; cursor: pointer; transition: 0.15s; text-decoration: none; display: inline-block; }
+  header { background: linear-gradient(135deg, #0f2942, #0f766e); color: #fff; padding: 16px 22px; position: sticky; top: 0; z-index: 100; box-shadow: 0 4px 14px rgba(15,41,66,0.2); }
+  .hdr { max-width: 1140px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; }
+  header h1 { font-size: 1.28rem; }
+  header p { font-size: 0.82rem; color: #ccfbf1; }
+  .controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .timer { background: rgba(255,255,255,0.16); padding: 6px 12px; border-radius: 10px; font-weight: 700; font-size: 1.1rem; font-variant-numeric: tabular-nums; }
+  .btn { border: none; border-radius: 8px; padding: 7px 13px; font-size: 0.84rem; font-weight: 700; cursor: pointer; transition: 0.15s; text-decoration: none; display: inline-block; }
   .btn-green { background: #16a34a; color: #fff; } .btn-green:hover { background: #15803d; }
   .btn-blue { background: #2563eb; color: #fff; } .btn-blue:hover { background: #1d4ed8; }
   .btn-ghost { background: rgba(255,255,255,0.18); color: #fff; } .btn-ghost:hover { background: rgba(255,255,255,0.28); }
   .btn-amber { background: #d97706; color: #fff; }
 
-  .container { max-width: 1100px; margin: 22px auto; padding: 0 16px 60px; }
-  .score-banner { display: none; background: #fff; border: 2px solid var(--green); border-radius: 14px; padding: 16px 20px; margin-bottom: 18px; box-shadow: 0 4px 12px rgba(21,128,61,0.12); }
-  .score-banner.show { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+  .container { max-width: 1140px; margin: 18px auto; padding: 0 16px 60px; }
 
-  .card { background: var(--card); border-radius: 14px; border: 1px solid #e2e8f0; padding: 20px 22px; margin-bottom: 20px; box-shadow: 0 2px 8px rgba(15,23,42,0.05); }
-  .q-head { display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #e2e8f0; padding-bottom: 10px; margin-bottom: 14px; gap: 10px; flex-wrap: wrap; }
-  .q-head h2 { font-size: 1.15rem; color: var(--navy); }
-  .badge { padding: 3px 10px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; background: #dbeafe; color: var(--blue); }
+  /* Subject & Exam Selector Bars */
+  .sel-card { background: #fff; border-radius: 14px; border: 1px solid #e2e8f0; padding: 14px 16px; margin-bottom: 16px; box-shadow: 0 2px 8px rgba(15,23,42,0.04); }
+  .subj-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
+  .subj-btn { border: 2px solid #e2e8f0; background: #f8fafc; border-radius: 10px; padding: 10px 12px; font-weight: 800; font-size: 0.9rem; color: var(--navy); cursor: pointer; text-align: center; transition: 0.15s; }
+  .subj-btn:hover { border-color: #93c5fd; }
+  .subj-btn.active { border-color: var(--blue); background: #eff6ff; color: var(--blue); }
 
-  .prompt-box { background: #f8fafc; border-left: 4px solid var(--blue); padding: 14px 16px; border-radius: 0 10px 10px 0; margin-bottom: 16px; font-size: 0.94rem; }
+  .exam-tabs { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+  .exam-btn { border: 1.5px solid #cbd5e1; background: #fff; border-radius: 9px; padding: 8px 6px; font-weight: 700; font-size: 0.85rem; color: var(--muted); cursor: pointer; text-align: center; transition: 0.15s; }
+  .exam-btn:hover { border-color: var(--teal); color: var(--navy); }
+  .exam-btn.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+  .exam-btn .sc-tag { display: block; font-size: 0.72rem; margin-top: 2px; color: #16a34a; }
+  .exam-btn.active .sc-tag { color: #86efac; }
+
+  .score-banner { display: none; background: #fff; border: 2px solid var(--green); border-radius: 14px; padding: 14px 18px; margin-bottom: 16px; }
+  .score-banner.show { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+
+  .card { background: var(--card); border-radius: 14px; border: 1px solid #e2e8f0; padding: 18px 20px; margin-bottom: 18px; box-shadow: 0 2px 8px rgba(15,23,42,0.04); }
+  .q-head { display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #e2e8f0; padding-bottom: 9px; margin-bottom: 12px; gap: 10px; flex-wrap: wrap; }
+  .q-head h2 { font-size: 1.08rem; color: var(--navy); }
+  .badge { padding: 3px 10px; border-radius: 999px; font-size: 0.77rem; font-weight: 700; background: #dbeafe; color: var(--blue); }
+
+  .prompt-box { background: #f8fafc; border-left: 4px solid var(--blue); padding: 13px 15px; border-radius: 0 10px 10px 0; margin-bottom: 14px; font-size: 0.93rem; }
   .syn { background: #fef3c7; color: #92400e; padding: 1px 5px; border-radius: 4px; font-weight: 600; cursor: help; border-bottom: 1px dashed #d97706; }
 
-  .ans-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; margin-bottom: 12px; }
+  .ans-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(245px, 1fr)); gap: 11px; }
   .field { background: #fff; border: 1.5px solid #e2e8f0; border-radius: 10px; padding: 10px 12px; }
-  .field label { display: block; font-size: 0.85rem; font-weight: 700; color: var(--navy); margin-bottom: 5px; }
-  .field input, .field select { width: 100%; padding: 8px 10px; border-radius: 7px; border: 1.5px solid var(--border); font-size: 0.95rem; }
-  .field input:focus, .field select:focus { outline: none; border-color: var(--blue); }
+  .field label { display: block; font-size: 0.84rem; font-weight: 700; color: var(--navy); margin-bottom: 5px; }
+  .field input, .field select { width: 100%; padding: 8px 10px; border-radius: 7px; border: 1.5px solid var(--border); font-size: 0.94rem; }
   .field.ok { border-color: #22c55e; background: #f0fdf4; }
   .field.err { border-color: #ef4444; background: #fef2f2; }
-  .fb { font-size: 0.8rem; margin-top: 5px; font-weight: 600; display: none; }
+  .fb { font-size: 0.79rem; margin-top: 5px; font-weight: 600; display: none; }
   .field.ok .fb { display: block; color: var(--green); }
   .field.err .fb { display: block; color: var(--red); }
 
-  .hint-box { display: none; background: #fffbeb; border: 1px solid #fcd34d; border-radius: 10px; padding: 12px 14px; margin-top: 10px; font-size: 0.88rem; color: #78350f; }
-  .hint-box.show { display: block; }
-  .sol-box { display: none; background: #f0fdf4; border: 1.5px solid #86efac; border-radius: 10px; padding: 14px 16px; margin-top: 12px; font-size: 0.9rem; color: #14532d; }
+  .sol-box { display: none; background: #f0fdf4; border: 1.5px solid #86efac; border-radius: 10px; padding: 13px 15px; margin-top: 12px; font-size: 0.89rem; color: #14532d; }
   .sol-box.show { display: block; }
+  @media (max-width: 720px) { .subj-tabs { grid-template-columns: 1fr; } .exam-tabs { grid-template-columns: repeat(3, 1fr); } }
 </style>
 </head>
 <body>
@@ -58,234 +71,283 @@
 <header>
   <div class="hdr">
     <div>
-      <h1>Phòng Lab Thực Hành: Quản Trị CCU (LOG312V1) — Đề Số 02</h1>
-      <p>Đổi toàn bộ số liệu + dùng từ đồng nghĩa (rê chuột vào từ tô vàng để xem gợi ý) • Tự động chấm điểm</p>
+      <h1>Phòng Lab Thi Thử 15 Đề — Logistics (3 Môn × 5 Đề)</h1>
+      <p>Đổi số liệu + dùng từ đồng nghĩa (rê chuột vào từ tô vàng) • Tự động chấm điểm thang 10 & giải chi tiết</p>
     </div>
     <div class="controls">
       <div class="timer" id="timer">90:00</div>
       <button class="btn btn-ghost" id="btnTimer" onclick="toggleTimer()">Bắt đầu</button>
-      <button class="btn btn-green" onclick="gradeAll()">Chấm điểm ngay</button>
-      <button class="btn btn-amber" onclick="toggleHints()">Gợi ý từ đồng nghĩa</button>
+      <button class="btn btn-green" onclick="gradeExam()">Chấm điểm ngay</button>
       <a class="btn btn-ghost" href="index.html">← Về Dashboard</a>
     </div>
   </div>
 </header>
 
 <div class="container">
+  <div class="sel-card">
+    <div class="subj-tabs">
+      <button class="subj-btn active" id="sb-xnk" onclick="pickSubject('xnk')">1. Quản trị XNK (LOG204V1 — 5 Đề)</button>
+      <button class="subj-btn" id="sb-ccu" onclick="pickSubject('ccu')">2. Quản trị CCU (LOG312V1 — 5 Đề)</button>
+      <button class="subj-btn" id="sb-tm" onclick="pickSubject('tm')">3. Quản trị Thu Mua (INB310V1 — 5 Đề)</button>
+    </div>
+    <div class="exam-tabs" id="examTabs"></div>
+  </div>
+
   <div class="score-banner" id="scoreBanner">
     <div>
-      <div style="font-size:1.25rem;font-weight:800;color:var(--navy)" id="scoreText">Kết quả: 0 / 10 điểm</div>
-      <div style="font-size:0.88rem;color:var(--muted)" id="scoreSub">Xem chi tiết từng ô xanh/đỏ và lời giải chuẩn bên dưới mỗi câu.</div>
+      <div style="font-size:1.2rem;font-weight:800;color:var(--navy)" id="scoreText">Kết quả: 0 / 10 điểm</div>
+      <div style="font-size:0.86rem;color:var(--muted)">Các ô màu xanh là đúng (chấp nhận sai số làm tròn ±1 đơn vị). Xem lời giải chuẩn ngay dưới mỗi câu.</div>
     </div>
-    <button class="btn btn-blue" onclick="resetLab()">Làm lại từ đầu</button>
+    <button class="btn btn-blue" onclick="renderExam()">Làm lại đề này</button>
   </div>
 
-  <!-- CÂU 1 -->
-  <div class="card">
-    <div class="q-head">
-      <h2>CÂU 1. LỰA CHỌN NHÀ CUNG CẤP & CHI PHÍ THỰC</h2>
-      <span class="badge">3,0 điểm</span>
-    </div>
-    <div class="prompt-box">
-      Công ty May Hòa Bình nhận đơn hàng <strong>54.000 áo</strong> (định mức 1 mét vải/áo), trong đó <strong>4.000 áo</strong> được khách cho giao đợt sau. Hạn đưa nguyên liệu vào chuyền là <strong>18/05/2027</strong> (ngày quyết định: <strong>01/05/2027</strong>). <span class="syn" title="= Tồn kho đạt chuẩn hiện có">Tồn kho khả dụng (ATP)</span> hiện có <strong>8.000 mét</strong>. <span class="syn" title="= Phạt dừng chuyền">Thiệt hại gián đoạn dây chuyền (Line-down cost)</span> là 12.000 USD/ngày; ngân sách tối đa cho nguyên liệu và logistics là <strong>160.000 USD</strong>. Ba nhà cung cấp chào giá:<br>
-      • <strong>NCC P (Trung Quốc):</strong> 2,80 USD/m + logistics 0,30 USD/m, <span class="syn" title="= MOQ">cỡ lô đặt tối thiểu</span> 40.000 m, <span class="syn" title="= Thời gian giao hàng">chu kỳ cung ứng (Lead time)</span> 20–24 ngày, <span class="syn" title="= Tỷ lệ lỗi dự kiến">tỷ lệ phế phẩm ước tính</span> 4%.<br>
-      • <strong>NCC Q (Thái Lan):</strong> 3,20 USD/m + logistics 0,20 USD/m, <span class="syn" title="= Năng lực giao tối đa">trần cung ứng</span> 30.000 m, chu kỳ cung ứng 10–14 ngày, tỷ lệ phế phẩm ước tính 2%.<br>
-      • <strong>NCC R (Việt Nam):</strong> 3,50 USD/m (trọn gói đến kho), trần cung ứng 25.000 m, chu kỳ cung ứng 6 ngày, tỷ lệ phế phẩm ước tính 1%.
-    </div>
-
-    <div class="ans-grid">
-      <div class="field" id="f_q1_need">
-        <label>1.1a. Số mét vải đạt chuẩn cần mua thêm (mét):</label>
-        <input type="number" id="q1_need" placeholder="VD: 42000" />
-        <div class="fb" id="fb_q1_need"></div>
-      </div>
-      <div class="field" id="f_q1_drop">
-        <label>1.1b. NCC nào bị LOẠI vì trễ hạn 18/05?</label>
-        <select id="q1_drop">
-          <option value="">-- Chọn NCC --</option>
-          <option value="P">NCC P (Trung Quốc)</option>
-          <option value="Q">NCC Q (Thái Lan)</option>
-          <option value="R">NCC R (Việt Nam)</option>
-        </select>
-        <div class="fb" id="fb_q1_drop"></div>
-      </div>
-      <div class="field" id="f_q1_q">
-        <label>1.2a. Phương án tối ưu: Đặt NCC Q bao nhiêu mét?</label>
-        <input type="number" id="q1_q" placeholder="Nhập số mét đặt Q" />
-        <div class="fb" id="fb_q1_q"></div>
-      </div>
-      <div class="field" id="f_q1_r">
-        <label>1.2b. Đặt NCC R bao nhiêu mét (làm tròn nghìn, dư nhẹ bù lỗi)?</label>
-        <input type="number" id="q1_r" placeholder="VD: 13000" />
-        <div class="fb" id="fb_q1_r"></div>
-      </div>
-      <div class="field" id="f_q1_cost">
-        <label>1.2c. Tổng chi phí dự kiến của phương án trên (USD):</label>
-        <input type="number" id="q1_cost" placeholder="Nhập tổng USD" />
-        <div class="fb" id="fb_q1_cost"></div>
-      </div>
-    </div>
-    <div class="sol-box" id="sol1">
-      <strong>Lời giải chuẩn Câu 1:</strong><br>
-      • Nhu cầu đợt đầu: 54.000 − 4.000 = 50.000 m → Cần mua thêm: 50.000 − 8.000 = <strong>42.000 m</strong>.<br>
-      • Lọc thời hạn (01/05 + Lead time): <strong>P</strong> về 21–25/05 (Trễ 18/05 → <strong>Loại P</strong>); Q về 11–15/05 (Kịp); R về 07/05 (Kịp).<br>
-      • Chọn <strong>Q = 30.000 m</strong> (giá 3,40 USD/m, đạt chuẩn kỳ vọng 30.000 × 98% = 29.400 m) + <strong>R = 13.000 m</strong> (giá 3,50 USD/m, đạt chuẩn kỳ vọng 13.000 × 99% = 12.870 m) → Tổng đạt chuẩn = 42.270 m (≥ 42.000 m).<br>
-      • Tổng chi phí = 30.000 × 3,40 + 13.000 × 3,50 = 102.000 + 45.500 = <strong>147.500 USD</strong> (≤ ngân sách 160.000 USD).
-    </div>
-  </div>
-
-  <!-- CÂU 2 -->
-  <div class="card">
-    <div class="q-head">
-      <h2>CÂU 2. TỒN KHO KHẢ DỤNG & VẬN TẢI KHẨN CẤP</h2>
-      <span class="badge">3,0 điểm</span>
-    </div>
-    <div class="prompt-box">
-      Kho linh kiện sáng 01/07/2027 có <span class="syn" title="= Tồn kho ghi trên ERP">tồn kho sổ sách hệ thống</span> <strong>1.200 bộ</strong>, trong đó <strong>200 bộ</strong> là <span class="syn" title="= Hàng cách ly kiểm định">hàng phong tỏa chờ QC (Quarantine)</span> không được xuất. Nhu cầu giao khách: <strong>350 bộ (04/07)</strong>, <strong>450 bộ (07/07)</strong> và <strong>600 bộ (11/07)</strong>; phạt thiếu hàng 4.000 USD/ngày.<br>
-      Lô hàng <strong>1.000 bộ</strong> từ Malaysia (giá mua 50 USD/bộ) đi đường biển (cước 4 USD/bộ) dự kiến cập cảng <strong>09/07</strong>, mất thêm <strong>3 ngày</strong> thông quan & kéo về kho. Doanh nghiệp được phép <span class="syn" title="= Chuyển sang vận tải hàng không">chuyển đổi phương thức sang đường bay khẩn (Modal shift Sea → Air)</span> tối đa <strong>500 bộ</strong> với cước <strong>14 USD/bộ</strong>, về kho ngày <strong>06/07</strong>.
-    </div>
-
-    <div class="ans-grid">
-      <div class="field" id="f_q2_avail">
-        <label>2.1a. Tồn kho khả dụng thực tế ngày 01/07 (bộ):</label>
-        <input type="number" id="q2_avail" placeholder="Nhập số bộ" />
-        <div class="fb" id="fb_q2_avail"></div>
-      </div>
-      <div class="field" id="f_q2_short">
-        <label>2.1b. Số bộ bị THIẾU tại mốc 11/07 nếu không can thiệp:</label>
-        <input type="number" id="q2_short" placeholder="Nhập số bộ thiếu" />
-        <div class="fb" id="fb_q2_short"></div>
-      </div>
-      <div class="field" id="f_q2_air">
-        <label>2.2a. Cần chuyển tối thiểu bao nhiêu bộ sang đường bay (Air)?</label>
-        <input type="number" id="q2_air" placeholder="Nhập số bộ đi Air" />
-        <div class="fb" id="fb_q2_air"></div>
-      </div>
-      <div class="field" id="f_q2_delta">
-        <label>2.2b. Chi phí cước chênh lệch (Premium freight) tăng thêm so với toàn biển (USD):</label>
-        <input type="number" id="q2_delta" placeholder="Nhập USD tăng thêm" />
-        <div class="fb" id="fb_q2_delta"></div>
-      </div>
-    </div>
-    <div class="sol-box" id="sol2">
-      <strong>Lời giải chuẩn Câu 2:</strong><br>
-      • Tồn khả dụng thực tế = 1.200 − 200 = <strong>1.000 bộ</strong> (sai lệch hệ thống 200 bộ). Hàng biển về kho: 09/07 + 3 ngày = 12/07 (Trễ hạn 11/07).<br>
-      • Bảng tồn không can thiệp: 04/07 còn 1.000 − 350 = 650; 07/07 còn 650 − 450 = 200; 11/07 cần 600 → <strong>Thiếu 400 bộ</strong>.<br>
-      • Chuyển <strong>400 bộ đi Air</strong> (≤ trần 500, về 06/07 kịp hạn) + 600 bộ đi Sea.<br>
-      • Chi phí cước tăng thêm = 400 × (14 − 4) = <strong>4.000 USD</strong> (Tổng Air+Sea = 58.000 USD vs Toàn Sea = 54.000 USD).
-    </div>
-  </div>
-
-  <!-- CÂU 3 -->
-  <div class="card">
-    <div class="q-head">
-      <h2>CÂU 3. ĐỨT GÃY CHUỖI CUNG ỨNG ĐA QUỐC GIA</h2>
-      <span class="badge">4,0 điểm</span>
-    </div>
-    <div class="prompt-box">
-      Nhà máy lắp ráp <strong>4.000 bộ/tuần</strong> (mỗi bộ cần 1 chip X). Tồn đầu tuần 1 có <strong>6.000 chip X</strong>. Khách hàng A cần <strong>3.000 bộ/tuần</strong> (phạt thiếu <strong>15 USD/bộ</strong>); Khách hàng B cần <strong>1.000 bộ/tuần</strong> (phạt thiếu <strong>5 USD/bộ</strong>) trong 3 tuần đầu (không giao sớm).<br>
-      NCC chính báo hoãn giao đến đầu tuần 4. <span class="syn" title="= Nhà cung cấp dự phòng">Nguồn cung thứ cấp (Secondary supplier)</span> có thể giao <strong>4.000 chip đầu tuần 2</strong> với giá <strong>18 USD/chip</strong> (giá chuẩn <strong>12 USD/chip</strong>), đặt cọc ngay 100%. Hạn mức <span class="syn" title="= Chi phí tăng thêm">khoản đội giá (Incremental cost)</span> tối đa là <strong>40.000 USD</strong>. Có đề xuất dùng <span class="syn" title="= Chip Z chưa phê duyệt">vật tư thay thế chưa qua thẩm định kỹ thuật</span>.
-    </div>
-
-    <div class="ans-grid">
-      <div class="field" id="f_q3_pen0">
-        <label>3.1. Tổng tiền phạt 3 tuần nếu KHÔNG mua dự phòng (USD):</label>
-        <input type="number" id="q3_pen0" placeholder="Nhập USD tiền phạt" />
-        <div class="fb" id="fb_q3_pen0"></div>
-      </div>
-      <div class="field" id="f_q3_dcost">
-        <label>3.2a. Khoản đội giá (Incremental cost) khi mua 4.000 chip (USD):</label>
-        <input type="number" id="q3_dcost" placeholder="Nhập USD đội giá" />
-        <div class="fb" id="fb_q3_dcost"></div>
-      </div>
-      <div class="field" id="f_q3_saved">
-        <label>3.2b. Khoản phạt tiết kiệm được (Avoided penalty) (USD):</label>
-        <input type="number" id="q3_saved" placeholder="Nhập USD phạt tránh" />
-        <div class="fb" id="fb_q3_saved"></div>
-      </div>
-      <div class="field" id="f_q3_net">
-        <label>3.2c. Lợi ích ròng (Net benefit) của phương án mua dự phòng (USD):</label>
-        <input type="number" id="q3_net" placeholder="Nhập USD lợi ích ròng" />
-        <div class="fb" id="fb_q3_net"></div>
-      </div>
-      <div class="field" id="f_q3_sub">
-        <label>3.3. Có được phép dùng vật tư thay thế chưa thẩm định không?</label>
-        <select id="q3_sub">
-          <option value="">-- Chọn quyết định --</option>
-          <option value="NO">KHÔNG — Rủi ro không tương thích, lỗi hàng loạt & vi phạm HĐ</option>
-          <option value="YES">CÓ — Dùng tạm để tránh phạt giao trễ</option>
-        </select>
-        <div class="fb" id="fb_q3_sub"></div>
-      </div>
-    </div>
-    <div class="sol-box" id="sol3">
-      <strong>Lời giải chuẩn Câu 3:</strong><br>
-      • <strong>Không dự phòng (ưu tiên A vì 15 > 5):</strong> Tuần 1 giao đủ (dư 2.000); Tuần 2 giao A 2.000, B 0 (thiếu A 1.000, B 1.000); Tuần 3 thiếu A 3.000, B 1.000 → Tổng thiếu A = 4.000, B = 2.000 → Phạt = 4.000×15 + 2.000×5 = <strong>70.000 USD</strong>.<br>
-      • <strong>Mua 4.000 chip đầu tuần 2:</strong> Tuần 2 có 6.000 → giao đủ (dư 2.000); Tuần 3 giao A 2.000, B 0 (thiếu A 1.000, B 1.000) → Phạt mới = 1.000×15 + 1.000×5 = 20.000 USD.<br>
-      • Khoản đội giá = 4.000 × (18 − 12) = <strong>24.000 USD</strong> (≤ 40.000 USD; lưu ý dòng tiền cọc 100% = 4.000×18 = 72.000 USD).<br>
-      • Phạt tiết kiệm = 70.000 − 20.000 = <strong>50.000 USD</strong> → Lợi ích ròng = 50.000 − 24.000 = <strong>+26.000 USD</strong> → <strong>NÊN MUA!</strong>
-    </div>
-  </div>
-
-  <div class="hint-box" id="hintBox">
-    <strong>Bảng giải mã nhanh các từ đồng nghĩa trong Đề số 02 này:</strong><br>
-    • <em>Tồn kho khả dụng (ATP)</em> = Tồn kho đạt chuẩn &nbsp;|&nbsp; <em>Cỡ lô đặt tối thiểu</em> = MOQ &nbsp;|&nbsp; <em>Chu kỳ cung ứng</em> = Thời gian giao (Lead time)<br>
-    • <em>Tỷ lệ phế phẩm ước tính</em> = Tỷ lệ lỗi dự kiến &nbsp;|&nbsp; <em>Trần cung ứng</em> = Năng lực giao tối đa &nbsp;|&nbsp; <em>Hàng phong tỏa chờ QC</em> = Hàng cách ly kiểm định<br>
-    • <em>Modal shift Sea → Air</em> = Chuyển sang vận tải hàng không &nbsp;|&nbsp; <em>Premium freight / Incremental cost</em> = Chi phí tăng thêm &nbsp;|&nbsp; <em>Avoided penalty</em> = Tiền phạt tránh được
-  </div>
+  <div id="examBody"></div>
 </div>
 
 <script>
-const ANSWERS = {
-  q1_need:  { val: 42000, pts: 0.5, msg: "Đúng: (54.000 − 4.000) − 8.000 = 42.000 m" },
-  q1_drop:  { val: "P",   pts: 0.5, msg: "Đúng: P về 21–25/05 (trễ hạn 18/05)" },
-  q1_q:     { val: 30000, pts: 0.7, msg: "Đúng: Đặt tối đa NCC rẻ hơn Q = 30.000 m" },
-  q1_r:     { val: 13000, pts: 0.6, msg: "Đúng: Đặt R = 13.000 m để tổng đạt chuẩn = 42.270 m" },
-  q1_cost:  { val: 147500,pts: 0.7, msg: "Đúng: 30.000×3,4 + 13.000×3,5 = 147.500 USD" },
-  q2_avail: { val: 1000,  pts: 0.7, msg: "Đúng: 1.200 − 200 cách ly = 1.000 bộ" },
-  q2_short: { val: 400,   pts: 0.8, msg: "Đúng: 04/07 còn 650 → 07/07 còn 200 → 11/07 thiếu 400 bộ" },
-  q2_air:   { val: 400,   pts: 0.7, msg: "Đúng: Chuyển đúng phần thiếu = 400 bộ đi Air" },
-  q2_delta: { val: 4000,  pts: 0.8, msg: "Đúng: 400 × (14 − 4) = 4.000 USD" },
-  q3_pen0:  { val: 70000, pts: 1.0, msg: "Đúng: 4.000×15 + 2.000×5 = 70.000 USD" },
-  q3_dcost: { val: 24000, pts: 0.8, msg: "Đúng: 4.000 × (18 − 12) = 24.000 USD" },
-  q3_saved: { val: 50000, pts: 0.8, msg: "Đúng: 70.000 − 20.000 = 50.000 USD" },
-  q3_net:   { val: 26000, pts: 0.8, msg: "Đúng: 50.000 − 24.000 = +26.000 USD" },
-  q3_sub:   { val: "NO",  pts: 0.6, msg: "Đúng: Tuyệt đối không dùng vật tư chưa phê duyệt!" }
-};
+const fmt = (n, d=2) => Number(n).toLocaleString('vi-VN', { maximumFractionDigits: d });
+let curSubj = 'ccu';
+let curIdx = 0; // 0..4
+let savedScores = JSON.parse(localStorage.getItem('lab15_scores_v1') || '{}');
+let activeAnswers = {};
 
-function gradeAll() {
-  let score = 0, correct = 0, total = Object.keys(ANSWERS).length;
-  for (const [id, rule] of Object.entries(ANSWERS)) {
+// ==================== 15 EXAM GENERATORS (3 SUBJECTS x 5 EXAMS) ====================
+const XNK_SEEDS = [
+  { co:"Hoàng Gia", prod:"hạt điều", qA:80, pA:6200, loc:120, bankA:1200, fobM:92000, fM:5200, rM:0.4, locM:1450, cifN:98800, cartons:3000, pCart:32, tol:15, pen:1.5 },
+  { co:"Mekong Agro", prod:"cà phê nhân", qA:60, pA:4500, loc:100, bankA:900, fobM:80000, fM:4800, rM:0.5, locM:1200, cifN:86500, cartons:2000, pCart:40, tol:10, pen:1.2 },
+  { co:"Tây Nguyên Spice", prod:"hồ tiêu đen", qA:50, pA:5800, loc:110, bankA:800, fobM:110000, fM:6000, rM:0.4, locM:1600, cifN:118500, cartons:2500, pCart:30, tol:20, pen:1.5 },
+  { co:"Đông Nam Food", prod:"gạo thơm ST25", qA:100, pA:1100, loc:80, bankA:600, fobM:75000, fM:4200, rM:0.3, locM:1100, cifN:81000, cartons:4000, pCart:25, tol:15, pen:1.0 },
+  { co:"Bình Minh Export", prod:"trái cây sấy", qA:40, pA:7200, loc:150, bankA:1000, fobM:64000, fM:3800, rM:0.5, locM:1000, cifN:69500, cartons:1800, pCart:35, tol:15, pen:2.0 }
+];
+
+const CCU_SEEDS = [
+  { co:"May Hòa Bình", tot:54000, later:4000, inv:8000, capQ:30000, pQ:3.4, errQ:2, pR:3.5, errR:1, rQty:13000, erp:1200, quar:200, d1:350, d2:450, d3:600, airC:14, seaC:4, s1:6000, aD:3000, aP:15, bD:1000, bP:5, bakQ:4000, pBak:18, pStd:12 },
+  { co:"May Minh Long", tot:73000, later:3000, inv:10000, capQ:45000, pQ:3.3, errQ:1, pR:3.35, errR:0.5, rQty:16000, erp:1550, quar:250, d1:450, d2:550, d3:800, airC:13, seaC:3, s1:8000, aD:4000, aP:14, bD:1000, bP:6, bakQ:5000, pBak:20, pStd:14 },
+  { co:"Dệt An Giang", tot:62000, later:2000, inv:12000, capQ:35000, pQ:3.0, errQ:2, pR:3.2, errR:1, rQty:14000, erp:1000, quar:150, d1:300, d2:350, d3:500, airC:15, seaC:5, s1:7000, aD:3500, aP:16, bD:1000, bP:4, bakQ:4500, pBak:22, pStd:15 },
+  { co:"May Sông Hồng", tot:45000, later:5000, inv:5000, capQ:25000, pQ:3.6, errQ:2, pR:3.8, errR:1, rQty:11000, erp:1400, quar:300, d1:400, d2:400, d3:700, airC:12, seaC:4, s1:5000, aD:2500, aP:12, bD:500, bP:5, bakQ:3000, pBak:19, pStd:13 },
+  { co:"May Việt Tiến", tot:85000, later:5000, inv:10000, capQ:50000, pQ:3.1, errQ:1, pR:3.3, errR:0.5, rQty:21000, erp:1800, quar:200, d1:500, d2:600, d3:900, airC:16, seaC:4, s1:9000, aD:4500, aP:15, bD:1500, bP:5, bakQ:6000, pBak:21, pStd:15 }
+];
+
+const TM_SEEDS = [
+  { co:"Cơ khí An Phú", n1:800, pA:97, errA:5, pB:103, errB:2, n2:4000, pX:20, fixX:800, errX:4, pY:19, errY:1, need3:1500, avail3:600, sCap:700, sP:31, vP:35, pen3:50, kQ:1000, kP:24, dep:25 },
+  { co:"Nội thất Đại Nam", n1:1000, pA:85, errA:4, pB:90, errB:1, n2:3000, pX:22, fixX:600, errX:5, pY:21, errY:2, need3:1200, avail3:400, sCap:500, sP:28, vP:32, pen3:45, kQ:800, kP:20, dep:30 },
+  { co:"Điện tử Đông Á", n1:600, pA:110, errA:5, pB:118, errB:2, n2:5000, pX:16, fixX:1000, errX:4, pY:15.5, errY:1, need3:2000, avail3:800, sCap:900, sP:30, vP:36, pen3:55, kQ:1200, kP:25, dep:20 },
+  { co:"Thiết bị Thăng Long", n1:900, pA:75, errA:6, pB:80, errB:2, n2:2500, pX:25, fixX:500, errX:3, pY:24, errY:1, need3:1600, avail3:700, sCap:600, sP:33, vP:38, pen3:60, kQ:1000, kP:26, dep:25 },
+  { co:"Nhựa Bình Minh", n1:1200, pA:62, errA:5, pB:66, errB:1, n2:4500, pX:19, fixX:900, errX:5, pY:18.5, errY:1, need3:1800, avail3:500, sCap:800, sP:29, vP:34, pen3:50, kQ:1500, kP:22, dep:20 }
+];
+
+function buildXNK(s, num) {
+  const netA = s.qA * s.pA - s.qA * s.loc - s.bankA;
+  const netPerTon = +(netA / s.qA).toFixed(2);
+  const k = 1.1 * (s.rM / 100);
+  const I = +((k * (s.fobM + s.fM)) / (1 - k)).toFixed(2);
+  const totM = +(s.fobM + s.fM + I + s.locM).toFixed(2);
+  const totN = +(s.cifN + s.locM).toFixed(2);
+  const diffMN = +(totN - totM).toFixed(2);
+  const extraCart = Math.round(s.cartons * s.tol / 100);
+  const penDay = +(s.cartons * s.pCart * (s.pen / 100)).toFixed(2);
+
+  activeAnswers = {
+    x_netA:   { val: netA, pts: 1.5, msg: `Doanh thu ${fmt(s.qA*s.pA)} − Phí tấn ${fmt(s.qA*s.loc)} − Phí NH ${fmt(s.bankA)} = ${fmt(netA)} USD` },
+    x_perT:   { val: netPerTon, pts: 1.5, msg: `${fmt(netA)} / ${s.qA} = ${fmt(netPerTon)} USD/tấn` },
+    x_I:      { val: I, pts: 1.5, msg: `I = [1,10×${s.rM/100}×${fmt(s.fobM+s.fM)}] / (1 − ${k.toFixed(4)}) = ${fmt(I)} USD` },
+    x_totM:   { val: totM, pts: 1.0, msg: `CIF (${fmt(s.fobM+s.fM+I)}) + Local (${fmt(s.locM)}) = ${fmt(totM)} USD` },
+    x_diff:   { val: diffMN, pts: 1.0, msg: `Tổng N (${fmt(totN)}) − Tổng M (${fmt(totM)}) = ${fmt(diffMN)} USD` },
+    x_extra:  { val: extraCart, pts: 1.5, msg: `${fmt(s.cartons)} × ${s.tol}% = ${fmt(extraCart)} thùng vượt chuẩn` },
+    x_penDay: { val: penDay, pts: 2.0, msg: `Tổng HĐ ${fmt(s.cartons*s.pCart)} × ${s.pen}% = ${fmt(penDay)} USD/ngày` }
+  };
+
+  return `
+  <div class="card"><div class="q-head"><h2>CÂU 1 (Đề ${num}). LỰA CHỌN ĐƠN HÀNG XUẤT KHẨU</h2><span class="badge">3,0 điểm</span></div>
+    <div class="prompt-box">Công ty ${s.co} nhận đơn hàng xuất khẩu <strong>${s.qA} tấn ${s.prod}</strong> với đơn giá <strong>${fmt(s.pA)} USD/tấn FOB Cát Lái</strong>, thanh toán <span class="syn" title="= L/C trả ngay">tín dụng chứng từ thanh toán ngay (At sight L/C)</span>. Chi phí nội địa & thông quan <strong>${s.loc} USD/tấn</strong>; phí ngân hàng <strong>${fmt(s.bankA)} USD/lô</strong>.</div>
+    <div class="ans-grid">
+      <div class="field" id="f_x_netA"><label>1.1a. <span class="syn" title="= Thu ròng dự kiến">Tiền thực thu sau chi phí (Net proceeds)</span> (USD):</label><input type="number" step="0.01" id="x_netA"><div class="fb" id="fb_x_netA"></div></div>
+      <div class="field" id="f_x_perT"><label>1.1b. Thu ròng trên mỗi tấn hàng (USD/tấn):</label><input type="number" step="0.01" id="x_perT"><div class="fb" id="fb_x_perT"></div></div>
+    </div>
+    <div class="sol-box" id="sol1"><strong>Lời giải:</strong> Thu ròng = ${s.qA}×${fmt(s.pA)} − ${s.qA}×${s.loc} − ${fmt(s.bankA)} = <strong>${fmt(netA)} USD</strong> → Thu ròng/tấn = <strong>${fmt(netPerTon)} USD/tấn</strong>.</div>
+  </div>
+  <div class="card"><div class="q-head"><h2>CÂU 2 (Đề ${num}). SO SÁNH BÁO GIÁ NHẬP KHẨU (FOB vs CIF)</h2><span class="badge">3,5 điểm</span></div>
+    <div class="prompt-box">• <strong>NCC M:</strong> <strong>${fmt(s.fobM)} USD FOB</strong>, cước biển <strong>${fmt(s.fM)} USD</strong>, bảo hiểm <strong>${s.rM}%</strong> trên <span class="syn" title="= 110% CIF">110% trị giá hóa đơn CIF</span>.<br>• <strong>NCC N:</strong> <strong>${fmt(s.cifN)} USD CIF Cát Lái</strong>.<br>• <span class="syn" title="= Phí địa phương">Phụ phí cảng đích (Destination charges)</span> tại VN là <strong>${fmt(s.locM)} USD</strong> (chưa gồm trong cả 2 báo giá).</div>
+    <div class="ans-grid">
+      <div class="field" id="f_x_I"><label>2.1a. Giải phương trình phí bảo hiểm I của M (USD):</label><input type="number" step="0.01" id="x_I"><div class="fb" id="fb_x_I"></div></div>
+      <div class="field" id="f_x_totM"><label>2.1b. <span class="syn" title="= Tổng chi phí trước thuế">Tổng giá vốn trước thuế NK</span> của M (USD):</label><input type="number" step="0.01" id="x_totM"><div class="fb" id="fb_x_totM"></div></div>
+      <div class="field" id="f_x_diff"><label>2.1c. M thấp hơn N bao nhiêu USD (Tổng N − Tổng M)?</label><input type="number" step="0.01" id="x_diff"><div class="fb" id="fb_x_diff"></div></div>
+    </div>
+    <div class="sol-box" id="sol2"><strong>Lời giải:</strong> I = ${s.rM/100}×1,10×(${fmt(s.fobM+s.fM)} + I) → I = <strong>${fmt(I)} USD</strong>. Tổng M = ${fmt(s.fobM+s.fM+I)} + ${fmt(s.locM)} = <strong>${fmt(totM)} USD</strong>. Tổng N = <strong>${fmt(totN)} USD</strong> → M rẻ hơn <strong>${fmt(diffMN)} USD</strong>.</div>
+  </div>
+  <div class="card"><div class="q-head"><h2>CÂU 3 (Đề ${num}). RÀ SOÁT LỖ HỔNG HỢP ĐỒNG XUẤT KHẨU</h2><span class="badge">3,5 điểm</span></div>
+    <div class="prompt-box">Hợp đồng bán <strong>${fmt(s.cartons)} thùng</strong> (năng lực tối đa đúng ${fmt(s.cartons)} thùng đạt chuẩn), đơn giá <strong>${s.pCart} USD/thùng</strong>. Khách bổ sung: <span class="syn" title="= Dung sai ±%">Biên độ dao động ±${s.tol}% theo quyền chọn bên mua</span> và <span class="syn" title="= Phạt không giới hạn">chế tài phạt ${s.pen}% tổng giá trị HĐ/ngày không có mức trần</span>.</div>
+    <div class="ans-grid">
+      <div class="field" id="f_x_extra"><label>3.1a. Nếu khách tăng tối đa +${s.tol}%, số thùng VƯỢT năng lực là:</label><input type="number" id="x_extra"><div class="fb" id="fb_x_extra"></div></div>
+      <div class="field" id="f_x_penDay"><label>3.1b. Số tiền phạt mỗi ngày chậm giao theo dự thảo (USD/ngày):</label><input type="number" step="0.01" id="x_penDay"><div class="fb" id="fb_x_penDay"></div></div>
+    </div>
+    <div class="sol-box" id="sol3"><strong>Lời giải:</strong> Vượt năng lực = ${fmt(s.cartons)}×${s.tol}% = <strong>${fmt(extraCart)} thùng</strong>. Phạt/ngày = (${fmt(s.cartons)}×${s.pCart})×${s.pen}% = <strong>${fmt(penDay)} USD/ngày</strong> (bất lợi nghiêm trọng, cần sửa ~0,1%/ngày trên phần vi phạm, trần 5%–8%).</div>
+  </div>`;
+}
+
+function buildCCU(s, num) {
+  const need = s.tot - s.later - s.inv;
+  const cost1 = Math.round(s.capQ * s.pQ + s.rQty * s.pR);
+  const avail2 = s.erp - s.quar;
+  const short2 = Math.max(0, (s.d1 + s.d2 + s.d3) - avail2);
+  const deltaAir = short2 * (s.airC - s.seaC);
+  // Q3: Week 1 has s1, demand aD+bD
+  const wDem = s.aD + s.bD;
+  const rem1 = s.s1 - wDem;
+  const shortA_no = (s.aD - rem1) + s.aD;
+  const shortB_no = s.bD + s.bD;
+  const pen0 = shortA_no * s.aP + shortB_no * s.bP;
+  // With backup bakQ in week 2: avail w2 = rem1 + bakQ -> rem2 = rem1 + bakQ - wDem
+  const rem2 = rem1 + s.bakQ - wDem;
+  const pen1 = Math.max(0, s.aD - rem2) * s.aP + s.bD * s.bP;
+  const dCost = s.bakQ * (s.pBak - s.pStd);
+  const saved = pen0 - pen1;
+  const net = saved - dCost;
+
+  activeAnswers = {
+    c_need:  { val: need, pts: 1.0, msg: `(${fmt(s.tot)} − ${fmt(s.later)}) − ${fmt(s.inv)} = ${fmt(need)} m` },
+    c_cost1: { val: cost1, pts: 1.5, msg: `${fmt(s.capQ)}×${s.pQ} + ${fmt(s.rQty)}×${s.pR} = ${fmt(cost1)} USD` },
+    c_avail: { val: avail2, pts: 1.0, msg: `${fmt(s.erp)} − ${fmt(s.quar)} cách ly = ${fmt(avail2)} bộ` },
+    c_short: { val: short2, pts: 1.0, msg: `Tổng nhu cầu ${fmt(s.d1+s.d2+s.d3)} − ${fmt(avail2)} = thiếu ${fmt(short2)} bộ` },
+    c_dair:  { val: deltaAir, pts: 1.5, msg: `${fmt(short2)} × (${s.airC} − ${s.seaC}) = ${fmt(deltaAir)} USD` },
+    c_pen0:  { val: pen0, pts: 1.5, msg: `Thiếu A ${fmt(shortA_no)}×${s.aP} + B ${fmt(shortB_no)}×${s.bP} = ${fmt(pen0)} USD` },
+    c_dcost: { val: dCost, pts: 1.0, msg: `${fmt(s.bakQ)} × (${s.pBak} − ${s.pStd}) = ${fmt(dCost)} USD` },
+    c_net:   { val: net, pts: 1.5, msg: `Phạt tránh (${fmt(saved)}) − ΔChi phí (${fmt(dCost)}) = +${fmt(net)} USD` }
+  };
+
+  return `
+  <div class="card"><div class="q-head"><h2>CÂU 1 (Đề ${num}). LỰA CHỌN NCC & CHI PHÍ THỰC</h2><span class="badge">2,5 điểm</span></div>
+    <div class="prompt-box">Công ty ${s.co} có đơn hàng <strong>${fmt(s.tot)} áo</strong> (1 m/áo), khách cho giao đợt sau <strong>${fmt(s.later)} áo</strong>. <span class="syn" title="= Tồn kho đạt chuẩn">Tồn kho khả dụng (ATP)</span>: <strong>${fmt(s.inv)} m</strong>. Sau khi loại NCC A trễ hạn, công ty chọn đặt <strong>NCC Q = ${fmt(s.capQ)} m</strong> (tổng giá <strong>${s.pQ} USD/m</strong>, lỗi ${s.errQ}%) và <strong>NCC R = ${fmt(s.rQty)} m</strong> (tổng giá <strong>${s.pR} USD/m</strong>, lỗi ${s.errR}%).</div>
+    <div class="ans-grid">
+      <div class="field" id="f_c_need"><label>1.1. Số mét vải đạt chuẩn cần mua thêm (m):</label><input type="number" id="c_need"><div class="fb" id="fb_c_need"></div></div>
+      <div class="field" id="f_c_cost1"><label>1.2. Tổng chi phí mua + logistics của phương án Q + R (USD):</label><input type="number" id="c_cost1"><div class="fb" id="fb_c_cost1"></div></div>
+    </div>
+    <div class="sol-box" id="sol1"><strong>Lời giải:</strong> Nhu cầu mua = (${fmt(s.tot)}−${fmt(s.later)})−${fmt(s.inv)} = <strong>${fmt(need)} m</strong>. Tổng chi phí = <strong>${fmt(cost1)} USD</strong>.</div>
+  </div>
+  <div class="card"><div class="q-head"><h2>CÂU 2 (Đề ${num}). TỒN KHO KHẢ DỤNG & TÁCH LÔ AIR/SEA</h2><span class="badge">3,5 điểm</span></div>
+    <div class="prompt-box"><span class="syn" title="= Tồn kho ERP">Tồn sổ sách hệ thống</span>: <strong>${fmt(s.erp)} bộ</strong>, trong đó <strong>${fmt(s.quar)} bộ</strong> là <span class="syn" title="= Hàng cách ly kiểm định">hàng phong tỏa chờ QC</span>. Nhu cầu 3 mốc: <strong>${s.d1}</strong>, <strong>${s.d2}</strong> và <strong>${s.d3} bộ</strong> (hàng biển về trễ mốc 3). Chuyển đúng lượng thiếu sang <span class="syn" title="= Vận tải hàng không">đường bay khẩn (Air)</span> cước <strong>${s.airC} USD/bộ</strong> (so với cước biển <strong>${s.seaC} USD/bộ</strong>).</div>
+    <div class="ans-grid">
+      <div class="field" id="f_c_avail"><label>2.1a. Tồn kho khả dụng thực tế (bộ):</label><input type="number" id="c_avail"><div class="fb" id="fb_c_avail"></div></div>
+      <div class="field" id="f_c_short"><label>2.1b. Số bộ THIẾU tại mốc 3 nếu không can thiệp:</label><input type="number" id="c_short"><div class="fb" id="fb_c_short"></div></div>
+      <div class="field" id="f_c_dair"><label>2.2. <span class="syn" title="= Chi phí cước tăng thêm">Cước chênh lệch (Premium freight)</span> khi tách lô Air (USD):</label><input type="number" id="c_dair"><div class="fb" id="fb_c_dair"></div></div>
+    </div>
+    <div class="sol-box" id="sol2"><strong>Lời giải:</strong> Khả dụng = <strong>${fmt(avail2)} bộ</strong> → Thiếu mốc 3 = <strong>${fmt(short2)} bộ</strong> → ΔCước Air = ${fmt(short2)}×(${s.airC}−${s.seaC}) = <strong>${fmt(deltaAir)} USD</strong>.</div>
+  </div>
+  <div class="card"><div class="q-head"><h2>CÂU 3 (Đề ${num}). ĐỨT GÃY CCU & MUA NGUỒN DỰ PHÒNG</h2><span class="badge">4,0 điểm</span></div>
+    <div class="prompt-box">Tồn đầu tuần 1: <strong>${fmt(s.s1)} chip</strong>. Nhu cầu mỗi tuần (3 tuần): Khách A <strong>${fmt(s.aD)} bộ</strong> (phạt <strong>${s.aP} USD</strong>), Khách B <strong>${fmt(s.bD)} bộ</strong> (phạt <strong>${s.bP} USD</strong>). <span class="syn" title="= NCC dự phòng">Nguồn cung thứ cấp</span> giao <strong>${fmt(s.bakQ)} chip đầu tuần 2</strong>, giá <strong>${s.pBak} USD</strong> (giá chuẩn <strong>${s.pStd} USD</strong>).</div>
+    <div class="ans-grid">
+      <div class="field" id="f_c_pen0"><label>3.1. Tổng tiền phạt 3 tuần nếu KHÔNG mua dự phòng (USD):</label><input type="number" id="c_pen0"><div class="fb" id="fb_c_pen0"></div></div>
+      <div class="field" id="f_c_dcost"><label>3.2a. <span class="syn" title="= Chi phí tăng thêm">Khoản đội giá (Incremental cost)</span> (USD):</label><input type="number" id="c_dcost"><div class="fb" id="fb_c_dcost"></div></div>
+      <div class="field" id="f_c_net"><label>3.2b. Lợi ích ròng (Phạt tránh − ΔChi phí) (USD):</label><input type="number" id="c_net"><div class="fb" id="fb_c_net"></div></div>
+    </div>
+    <div class="sol-box" id="sol3"><strong>Lời giải:</strong> Không mua phạt = <strong>${fmt(pen0)} USD</strong>. Có mua phạt còn ${fmt(pen1)} USD (tránh ${fmt(saved)} USD). ΔChi phí = <strong>${fmt(dCost)} USD</strong> → Lợi ích ròng = <strong>+${fmt(net)} USD</strong> (Nên mua!).</div>
+  </div>`;
+}
+
+function buildTM(s, num) {
+  const qA = Math.ceil(s.n1 / (1 - s.errA / 100));
+  const cA = Math.round(qA * s.pA);
+  const qB = Math.ceil(s.n1 / (1 - s.errB / 100));
+  const cB = Math.round(qB * s.pB);
+  const qX = Math.ceil(s.n2 / (1 - s.errX / 100));
+  const tcoX = Math.round(qX * s.pX + s.fixX);
+  const qY = Math.ceil(s.n2 / (1 - s.errY / 100));
+  const tcoY = Math.round(qY * s.pY);
+  const short3 = s.need3 - s.avail3;
+  const vQty = Math.max(0, short3 - s.sCap);
+  const buy3 = Math.min(short3, s.sCap) * s.sP + vQty * s.vP;
+  const dep3 = Math.round(s.kQ * s.kP * (s.dep / 100));
+
+  activeAnswers = {
+    t_qA:   { val: qA, pts: 1.5, msg: `Làm tròn lên [${s.n1} / (1 − ${s.errA}%)] = ${fmt(qA)} bộ` },
+    t_cA:   { val: cA, pts: 1.0, msg: `${fmt(qA)} × ${s.pA} = ${fmt(cA)} USD` },
+    t_qB:   { val: qB, pts: 1.0, msg: `Làm tròn lên [${s.n1} / (1 − ${s.errB}%)] = ${fmt(qB)} bộ (CP: ${fmt(cB)} USD)` },
+    t_tcoX: { val: tcoX, pts: 1.5, msg: `Q_X = ${fmt(qX)} → ${fmt(qX)}×${s.pX} + ${fmt(s.fixX)} = ${fmt(tcoX)} USD` },
+    t_tcoY: { val: tcoY, pts: 1.5, msg: `Q_Y = ${fmt(qY)} → ${fmt(qY)}×${s.pY} = ${fmt(tcoY)} USD (Chọn Y!)` },
+    t_sh3:  { val: short3, pts: 1.0, msg: `${fmt(s.need3)} − ${fmt(s.avail3)} = thiếu ${fmt(short3)} chip` },
+    t_buy3: { val: buy3, pts: 1.5, msg: `${fmt(Math.min(short3,s.sCap))}×${s.sP} + ${fmt(vQty)}×${s.vP} = ${fmt(buy3)} USD` },
+    t_dep3: { val: dep3, pts: 1.0, msg: `${fmt(s.kQ)} × ${s.kP} × ${s.dep}% = ${fmt(dep3)} USD` }
+  };
+
+  return `
+  <div class="card"><div class="q-head"><h2>CÂU 1 (Đề ${num}). TÍNH LƯỢNG ĐẶT TỐI THIỂU BÙ TỶ LỆ LỖI</h2><span class="badge">3,5 điểm</span></div>
+    <div class="prompt-box">Công ty ${s.co} cần <strong>${fmt(s.n1)} bộ đạt chuẩn</strong>.<br>• <strong>NCC A:</strong> tổng đơn giá về kho <strong>${s.pA} USD/bộ</strong>, <span class="syn" title="= Tỷ lệ lỗi dự kiến">tỷ lệ phế phẩm ước tính</span> <strong>${s.errA}%</strong>.<br>• <strong>NCC B:</strong> tổng đơn giá về kho <strong>${s.pB} USD/bộ</strong>, tỷ lệ phế phẩm ước tính <strong>${s.errB}%</strong>.</div>
+    <div class="ans-grid">
+      <div class="field" id="f_t_qA"><label>1.1a. Lượng đặt tối thiểu Q tại NCC A (làm tròn lên):</label><input type="number" id="t_qA"><div class="fb" id="fb_t_qA"></div></div>
+      <div class="field" id="f_t_cA"><label>1.1b. Tổng chi phí về kho tại NCC A (USD):</label><input type="number" id="t_cA"><div class="fb" id="fb_t_cA"></div></div>
+      <div class="field" id="f_t_qB"><label>1.1c. Lượng đặt tối thiểu Q tại NCC B (làm tròn lên):</label><input type="number" id="t_qB"><div class="fb" id="fb_t_qB"></div></div>
+    </div>
+    <div class="sol-box" id="sol1"><strong>Lời giải:</strong> Q = ceil[N/(1−lỗi)]. A: Q = <strong>${fmt(qA)} bộ</strong>, CP = <strong>${fmt(cA)} USD</strong>. B: Q = <strong>${fmt(qB)} bộ</strong>, CP = <strong>${fmt(cB)} USD</strong>.</div>
+  </div>
+  <div class="card"><div class="q-head"><h2>CÂU 2 (Đề ${num}). ĐÁNH GIÁ BÁO GIÁ THEO TCO</h2><span class="badge">3,0 điểm</span></div>
+    <div class="prompt-box">Cần <strong>${fmt(s.n2)} tấm đạt chuẩn</strong>.<br>• <strong>NCC X:</strong> tổng giá+cước <strong>${s.pX} USD/tấm</strong>, <span class="syn" title="= Phí kiểm định cố định">phí kiểm tra trọn gói</span> <strong>${fmt(s.fixX)} USD/lô</strong>, lỗi <strong>${s.errX}%</strong>.<br>• <strong>NCC Y:</strong> trọn gói <strong>${s.pY} USD/tấm</strong>, lỗi <strong>${s.errY}%</strong>.</div>
+    <div class="ans-grid">
+      <div class="field" id="f_t_tcoX"><label>2.2a. Tổng chi phí TCO tối thiểu tại NCC X (USD):</label><input type="number" id="t_tcoX"><div class="fb" id="fb_t_tcoX"></div></div>
+      <div class="field" id="f_t_tcoY"><label>2.2b. Tổng chi phí TCO tối thiểu tại NCC Y (USD):</label><input type="number" id="t_tcoY"><div class="fb" id="fb_t_tcoY"></div></div>
+    </div>
+    <div class="sol-box" id="sol2"><strong>Lời giải:</strong> X: Q = ${fmt(qX)} → TCO = <strong>${fmt(tcoX)} USD</strong>. Y: Q = ${fmt(qY)} → TCO = <strong>${fmt(tcoY)} USD</strong> → Chọn Y!</div>
+  </div>
+  <div class="card"><div class="q-head"><h2>CÂU 3 (Đề ${num}). KHỦNG HOẢNG NCC & ĐÀM PHÁN CỌC</h2><span class="badge">3,5 điểm</span></div>
+    <div class="prompt-box">Cần <strong>${fmt(s.need3)} chip</strong>, tồn khả dụng <strong>${fmt(s.avail3)} chip</strong>. NCC chính K (${fmt(s.kQ)} chip, giá ${s.kP} USD, đã <span class="syn" title="= Đặt cọc">ứng trước</span> <strong>${s.dep}%</strong>) báo trễ hạn.<br>Mua khẩn kết hợp: <strong>NCC S</strong> (tối đa ${fmt(s.sCap)} chip, giá <strong>${s.sP} USD</strong>) và <strong>NCC V</strong> (giá <strong>${s.vP} USD</strong>). Phạt thiếu: ${s.pen3} USD/chiếc.</div>
+    <div class="ans-grid">
+      <div class="field" id="f_t_sh3"><label>3.1. Số chip thiếu hụt thực tế cần mua khẩn:</label><input type="number" id="t_sh3"><div class="fb" id="fb_t_sh3"></div></div>
+      <div class="field" id="f_t_buy3"><label>3.2. Tổng chi phí mua khẩn tối ưu S + V (USD):</label><input type="number" id="t_buy3"><div class="fb" id="fb_t_buy3"></div></div>
+      <div class="field" id="f_t_dep3"><label>3.3. Số tiền đặt cọc cần đàm phán hoàn/cấn trừ với K (USD):</label><input type="number" id="t_dep3"><div class="fb" id="fb_t_dep3"></div></div>
+    </div>
+    <div class="sol-box" id="sol3"><strong>Lời giải:</strong> Thiếu = <strong>${fmt(short3)} chip</strong>. Mua S ${fmt(Math.min(short3,s.sCap))} + V ${fmt(vQty)} = <strong>${fmt(buy3)} USD</strong> (rẻ hơn phạt ${fmt(short3*s.pen3)} USD). Tiền cọc K = <strong>${fmt(dep3)} USD</strong>.</div>
+  </div>`;
+}
+
+function pickSubject(s) {
+  curSubj = s; curIdx = 0;
+  ['xnk','ccu','tm'].forEach(k => document.getElementById('sb-'+k).classList.toggle('active', k === s));
+  renderExamTabs();
+  renderExam();
+}
+function pickExam(i) {
+  curIdx = i;
+  renderExamTabs();
+  renderExam();
+}
+function renderExamTabs() {
+  let html = "";
+  for (let i = 0; i < 5; i++) {
+    const key = `${curSubj}_${i}`;
+    const sc = savedScores[key];
+    html += `<button class="exam-btn ${i===curIdx?'active':''}" onclick="pickExam(${i})">Đề số 0${i+1}${sc !== undefined ? `<span class="sc-tag">✓ ${sc}/10đ</span>` : ''}</button>`;
+  }
+  document.getElementById('examTabs').innerHTML = html;
+}
+function renderExam() {
+  document.getElementById('scoreBanner').classList.remove('show');
+  let html = "";
+  if (curSubj === 'xnk') html = buildXNK(XNK_SEEDS[curIdx], curIdx + 1);
+  else if (curSubj === 'ccu') html = buildCCU(CCU_SEEDS[curIdx], curIdx + 1);
+  else html = buildTM(TM_SEEDS[curIdx], curIdx + 1);
+  document.getElementById('examBody').innerHTML = html;
+}
+
+function gradeExam() {
+  let score = 0, okCnt = 0, totCnt = Object.keys(activeAnswers).length;
+  for (const [id, rule] of Object.entries(activeAnswers)) {
     const el = document.getElementById(id);
     const box = document.getElementById('f_' + id);
     const fb = document.getElementById('fb_' + id);
-    const raw = el.value.trim();
-    const isOk = typeof rule.val === 'number' ? Number(raw) === rule.val : raw === rule.val;
+    const val = parseFloat(el.value);
+    const isOk = !isNaN(val) && Math.abs(val - rule.val) <= 1.0;
     box.classList.remove('ok', 'err');
-    if (isOk) {
-      box.classList.add('ok');
-      fb.textContent = "✓ " + rule.msg;
-      score += rule.pts; correct++;
-    } else {
-      box.classList.add('err');
-      fb.textContent = "✗ Chưa đúng — " + rule.msg;
-    }
+    if (isOk) { box.classList.add('ok'); fb.textContent = "✓ Chính xác! " + rule.msg; score += rule.pts; okCnt++; }
+    else { box.classList.add('err'); fb.textContent = "✗ Chưa đúng — Đáp án: " + fmt(rule.val) + " (" + rule.msg + ")"; }
   }
-  ['sol1','sol2','sol3'].forEach(s => document.getElementById(s).classList.add('show'));
-  document.getElementById('scoreText').textContent = `Kết quả: ${score.toFixed(1)} / 10,0 điểm (${correct}/${total} ý đúng)`;
+  ['sol1','sol2','sol3'].forEach(s => document.getElementById(s)?.classList.add('show'));
+  const finalSc = score.toFixed(1);
+  document.getElementById('scoreText').textContent = `Kết quả Đề 0${curIdx+1}: ${finalSc} / 10,0 điểm (${okCnt}/${totCnt} ý đúng)`;
   document.getElementById('scoreBanner').classList.add('show');
+  savedScores[`${curSubj}_${curIdx}`] = finalSc;
+  localStorage.setItem('lab15_scores_v1', JSON.stringify(savedScores));
+  renderExamTabs();
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
-
-function resetLab() {
-  for (const id of Object.keys(ANSWERS)) {
-    document.getElementById(id).value = "";
-    document.getElementById('f_' + id).classList.remove('ok', 'err');
-  }
-  ['sol1','sol2','sol3'].forEach(s => document.getElementById(s).classList.remove('show'));
-  document.getElementById('scoreBanner').classList.remove('show');
-}
-function toggleHints() { document.getElementById('hintBox').classList.toggle('show'); }
 
 let sec = 90 * 60, tid = null;
 function toggleTimer() {
@@ -293,14 +355,13 @@ function toggleTimer() {
   else {
     document.getElementById('btnTimer').textContent = 'Tạm dừng';
     tid = setInterval(() => {
-      if (sec > 0) {
-        sec--;
-        const m = String(Math.floor(sec/60)).padStart(2,'0'), s = String(sec%60).padStart(2,'0');
-        document.getElementById('timer').textContent = `${m}:${s}`;
-      } else { clearInterval(tid); tid = null; alert('Hết 90 phút!'); }
+      if (sec > 0) { sec--; const m = String(Math.floor(sec/60)).padStart(2,'0'), s = String(sec%60).padStart(2,'0'); document.getElementById('timer').textContent = `${m}:${s}`; }
+      else { clearInterval(tid); tid = null; alert('Hết 90 phút!'); }
     }, 1000);
   }
 }
+
+pickSubject('ccu');
 </script>
 </body>
 </html>
